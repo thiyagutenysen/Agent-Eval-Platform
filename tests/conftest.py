@@ -2,14 +2,11 @@
 # a real store server on a free port (in a thread), postgres from DATABASE_URL,
 # and an in-memory span exporter so the tracing tests can look at spans
 import socket
-import threading
-import time
 
 import pytest
-import uvicorn
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
-from agenteval import scenarios, settings, store_db, tracing
+from agenteval import scenarios, settings, store, store_db, tracing
 
 FIXTURES = settings.ROOT / "tests" / "fixtures"
 
@@ -26,27 +23,15 @@ def free_port() -> int:
 
 @pytest.fixture(scope="session", autouse=True)
 def store_url():
+    # a real store server on a free port, in a thread of the test process
     port = free_port()
-    config = uvicorn.Config("agenteval.store:app", host="127.0.0.1", port=port, log_level="warning")
-    server = uvicorn.Server(config)
-    thread = threading.Thread(target=server.run, daemon=True)
-    thread.start()
-
-    # wait till it answers
-    for _ in range(200):
-        if server.started:
-            break
-        time.sleep(0.05)
-    else:
-        raise RuntimeError("store server did not start")
-
+    server = store.start_in_thread("127.0.0.1", port)
     url = f"http://127.0.0.1:{port}"
     old_url = settings.STORE_URL
     settings.STORE_URL = url
     yield url
     settings.STORE_URL = old_url
     server.should_exit = True
-    thread.join(timeout=10)
 
 
 @pytest.fixture
@@ -79,6 +64,8 @@ async def make_run(pool):
 
 
 @pytest.fixture
-def fixture_cassettes(monkeypatch):
-    # hand written recordings of scripted agents, so platform tests don't depend on a real llm
+def fixture_cassettes(monkeypatch, tmp_path):
+    # hand written recordings of scripted agents, so platform tests don't depend on a real llm.
+    # no baselines either, so a replay runs each scenario once
     monkeypatch.setattr(settings, "CASSETTES_DIR", FIXTURES / "cassettes")
+    monkeypatch.setattr(settings, "RESULTS_DIR", tmp_path / "results")

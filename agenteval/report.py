@@ -3,7 +3,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-from agenteval import settings
+from agenteval import metrics, settings
 
 
 def money(value: float) -> str:
@@ -96,10 +96,26 @@ def save_run(run: dict) -> Path:
     return path
 
 
-def save_baseline(run: dict) -> Path:
+def merge_baseline(old: dict, run: dict) -> dict:
+    # recording a few scenarios updates just those in the agent's baseline,
+    # and drops older versions of the same scenarios
+    recorded = {s["scenario"] for s in run["scenarios"].values()}
+    scenarios = {k: v for k, v in old["scenarios"].items() if v["scenario"] not in recorded}
+    scenarios.update(run["scenarios"])
+    merged = baseline_of(run)
+    merged["repeats"] = max(old.get("repeats", 1), run["repeats"])
+    merged["scenarios"] = dict(sorted(scenarios.items()))
+    merged["summary"] = metrics.summary_of(scenarios)
+    return merged
+
+
+def save_baseline(run: dict, partial: bool = False) -> Path:
+    # a full recording replaces the baseline, a partial one is merged into it
     settings.RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     path = settings.RESULTS_DIR / f"{run['agent']}.json"
-    path.write_text(json.dumps(baseline_of(run), indent=1, default=str) + "\n")
+    old = load_baseline(run["agent"])
+    baseline = merge_baseline(old, run) if partial and old else baseline_of(run)
+    path.write_text(json.dumps(baseline, indent=1, default=str) + "\n")
     return path
 
 

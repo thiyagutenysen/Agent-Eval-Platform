@@ -19,7 +19,21 @@ def percentile(values: list[float], p: float) -> float:
     return ordered[index]
 
 
-def summarize(results: list[dict]) -> dict:
+# per scenario counters that just add up over runs
+COUNTED = (
+    "duplicate_actions",
+    "repeated_write_calls",
+    "input_tokens",
+    "output_tokens",
+    "llm_calls",
+    "tool_calls",
+    "retries",
+    "faults_fired",
+    "cassette_drift",
+)
+
+
+def scenario_stats(results: list[dict]) -> dict:
     # per scenario first, a scenario run several times gets a pass rate
     per_scenario = {}
     for r in results:
@@ -35,8 +49,7 @@ def summarize(results: list[dict]) -> dict:
                 "failed_checks": [],
                 "latency_s": [],
                 "cost_usd": [],
-                "duplicate_actions": 0,
-                "repeated_write_calls": 0,
+                **{name: 0 for name in COUNTED},
             },
         )
         m = r["metrics"]
@@ -45,31 +58,39 @@ def summarize(results: list[dict]) -> dict:
         s["failed_checks"] += [c["check"] for c in r["checks"] if not c["passed"]]
         s["latency_s"].append(m.get("latency_s", 0.0))
         s["cost_usd"].append(m.get("cost_usd", 0.0))
-        s["duplicate_actions"] += m.get("duplicate_actions", 0)
-        s["repeated_write_calls"] += m.get("repeated_write_calls", 0)
+        for name in COUNTED:
+            s[name] += m.get(name, 0)
     for s in per_scenario.values():
         s["pass_rate"] = s["passed"] / s["runs"]
         s["failed_checks"] = sorted(set(s["failed_checks"]))
+    return per_scenario
 
-    ran = [r for r in results if r["status"] != "skipped"]
-    total = len(ran) or 1
+
+def summary_of(per_scenario: dict, skipped: int = 0) -> dict:
+    # the headline numbers, worked out from the per scenario stats so a baseline
+    # can be updated one scenario at a time
+    scenarios = list(per_scenario.values())
+    runs = sum(s["runs"] for s in scenarios)
+    total = runs or 1
+    passed = sum(s["passed"] for s in scenarios)
+    latencies = [x for s in scenarios for x in s["latency_s"]]
+    cost = sum(x for s in scenarios for x in s["cost_usd"])
 
     def add(name):
-        return sum(r["metrics"].get(name, 0) for r in ran)
+        return sum(s.get(name, 0) for s in scenarios)
 
-    latencies = [r["metrics"].get("latency_s", 0.0) for r in ran]
-    summary = {
-        "scenarios": len(per_scenario),
-        "runs": len(ran),
-        "skipped": len(results) - len(ran),
-        "passed": sum(int(r["passed"]) for r in ran),
-        "task_success": round(sum(int(r["passed"]) for r in ran) / total, 4),
+    return {
+        "scenarios": len(scenarios),
+        "runs": runs,
+        "skipped": skipped,
+        "passed": passed,
+        "task_success": round(passed / total, 4),
         "duplicate_actions": add("duplicate_actions"),
         "repeated_write_calls": add("repeated_write_calls"),
         "latency_p50_s": round(percentile(latencies, 50), 2),
         "latency_p95_s": round(percentile(latencies, 95), 2),
-        "cost_usd": round(add("cost_usd"), 6),
-        "cost_per_task_usd": round(add("cost_usd") / total, 6),
+        "cost_usd": round(cost, 6),
+        "cost_per_task_usd": round(cost / total, 6),
         "input_tokens": add("input_tokens"),
         "output_tokens": add("output_tokens"),
         "llm_calls_per_task": round(add("llm_calls") / total, 2),
@@ -78,7 +99,12 @@ def summarize(results: list[dict]) -> dict:
         "faults_fired": add("faults_fired"),
         "cassette_drift": add("cassette_drift"),
     }
-    return {"summary": summary, "scenarios": per_scenario}
+
+
+def summarize(results: list[dict]) -> dict:
+    per_scenario = scenario_stats(results)
+    skipped = sum(1 for r in results if r["status"] == "skipped")
+    return {"summary": summary_of(per_scenario, skipped), "scenarios": per_scenario}
 
 
 def common_numbers(run: dict, keys: list[str]) -> dict:

@@ -42,6 +42,16 @@ def cassette_path(agent: str, scenario_id: str, scenario_version: int, repeat: i
     return settings.CASSETTES_DIR / agent / f"{scenario_id}@v{scenario_version}#{repeat}.json"
 
 
+def remove_old_cassettes(agent: str, scenario_id: str, keep_version: int) -> int:
+    # after recording a new scenario version, the old version's recordings are dead weight
+    removed = 0
+    for path in (settings.CASSETTES_DIR / agent).glob(f"{scenario_id}@v*#*.json"):
+        if not path.name.startswith(f"{scenario_id}@v{keep_version}#"):
+            path.unlink()
+            removed += 1
+    return removed
+
+
 def usage_of(message) -> dict:
     usage = getattr(message, "usage_metadata", None) or {}
     details = usage.get("input_token_details") or {}

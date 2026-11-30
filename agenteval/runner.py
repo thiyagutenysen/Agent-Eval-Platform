@@ -15,7 +15,7 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langgraph.errors import GraphRecursionError
 
 from agenteval import agent as agents
-from agenteval import checks, metrics, models, settings, store_db, tracing
+from agenteval import checks, metrics, models, report, settings, store_db, tracing
 from agenteval import scenarios as scenario_files
 from agenteval.tools import WRITE_TOOLS, StoreClient, make_tools
 
@@ -200,9 +200,13 @@ async def run_suite(
     mode: str = "replay",
     ids: list[str] | None = None,
     tags: list[str] | None = None,
-    repeats: int = 1,
+    repeats: int | None = None,
     concurrency: int = settings.CONCURRENCY,
 ) -> dict:
+    # a replay plays every recorded repeat, so it lines up with the baseline
+    if repeats is None:
+        baseline = report.load_baseline(agent_name) if mode == "replay" else None
+        repeats = baseline["repeats"] if baseline else 1
     version = agents.load_agent(agent_name)
     chosen = scenario_files.load_scenarios(ids, tags)
     base_seed = scenario_files.load_seed()

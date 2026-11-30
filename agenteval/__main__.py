@@ -23,6 +23,9 @@ def cmd_run(args) -> int:
         print(f"live runs call the real llm, put {key_name} in .env first")
         return 2
 
+    from agenteval import store
+
+    store.ensure_running()
     run = asyncio.run(
         runner.run_suite(args.agent, mode, args.scenario, args.tag, args.repeats, args.concurrency)
     )
@@ -36,9 +39,14 @@ def cmd_run(args) -> int:
         run_id = asyncio.run(results_db.save(run))
         print(f"saved to postgres as run {run_id}")
 
-    # recording a whole suite makes it the new baseline for that agent version
-    if mode == "record" and not args.scenario and not args.tag:
-        print(f"new baseline: {report.save_baseline(run)}")
+    # a recording becomes the agent version's baseline, a partial one is merged in
+    if mode == "record":
+        from agenteval import models
+
+        partial = bool(args.scenario or args.tag)
+        print(f"baseline updated: {report.save_baseline(run, partial)}")
+        for stats in run["scenarios"].values():
+            models.remove_old_cassettes(args.agent, stats["scenario"], stats["version"])
 
     # compare with the committed baseline of the same agent version
     exit_code = 0
@@ -129,7 +137,11 @@ def main(argv=None) -> int:
             p.add_argument("--mode", choices=["replay", "live"], default="replay")
         p.add_argument("--scenario", action="append", help="only this scenario (repeatable)")
         p.add_argument("--tag", action="append", help="only scenarios with this tag (repeatable)")
-        p.add_argument("--repeats", type=int, default=1, help="run every scenario this many times")
+        p.add_argument(
+            "--repeats",
+            type=int,
+            help="run every scenario this many times (replay: as many as were recorded)",
+        )
         p.add_argument("--concurrency", type=int, default=settings.CONCURRENCY)
         p.add_argument("--save-db", action="store_true", help="also save the run in postgres")
         p.add_argument("--fail-on-regression", action="store_true", help="exit 1 on a regression")

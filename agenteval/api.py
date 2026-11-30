@@ -19,7 +19,7 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
 from agenteval import agent as agents
-from agenteval import metrics, report, results_db, runner, scenarios, store_db, tracing
+from agenteval import metrics, report, results_db, runner, scenarios, store, store_db, tracing
 
 logger = logging.getLogger(__name__)
 
@@ -29,6 +29,8 @@ templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     tracing.setup_tracing("agenteval-api")
+    # runs started from the page need the shop too
+    await asyncio.to_thread(store.ensure_running)
     app.state.pool = await store_db.create_pool(2)
     await results_db.ensure_tables(app.state.pool)
     app.state.jobs = {}
@@ -45,7 +47,8 @@ class RunRequest(BaseModel):
     mode: Literal["replay", "live"] = "replay"
     scenarios: list[str] | None = None
     tags: list[str] | None = None
-    repeats: int = Field(default=1, ge=1, le=10)
+    # replay defaults to as many repeats as were recorded
+    repeats: int | None = Field(default=None, ge=1, le=10)
 
 
 async def run_job(job: dict, body: RunRequest):

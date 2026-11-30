@@ -4,15 +4,20 @@
 # the softer ones (check who you are talking to, big refunds go to a manager) live in the
 # agent's prompt, so the evals can catch an agent that ignores them
 import logging
+import threading
+import time
 from contextlib import asynccontextmanager
 from datetime import date
+from urllib.parse import urlparse
 
 import asyncpg
+import httpx
+import uvicorn
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from agenteval import faults, store_db, tracing
+from agenteval import faults, settings, store_db, tracing
 
 logger = logging.getLogger(__name__)
 
@@ -324,3 +329,32 @@ async def search_products(q: str, request: Request, schema: str = Depends(run_id
         }
         for r in rows
     ]
+
+
+def start_in_thread(host: str = "127.0.0.1", port: int = 8001) -> uvicorn.Server:
+    # run the store inside this process, for the tests and for a quick local run
+    server = uvicorn.Server(
+        uvicorn.Config("agenteval.store:app", host=host, port=port, log_level="warning")
+    )
+    threading.Thread(target=server.run, daemon=True).start()
+    for _ in range(200):
+        if server.started:
+            return server
+        time.sleep(0.05)
+    raise RuntimeError(f"the store did not start on {host}:{port}")
+
+
+def ensure_running() -> uvicorn.Server | None:
+    # the agent's tools need the shop. if nothing answers at STORE_URL on this machine,
+    # start one here so `python -m agenteval run` just works
+    try:
+        httpx.get(f"{settings.STORE_URL}/health", timeout=2).raise_for_status()
+        return None
+    except httpx.HTTPError:
+        pass
+    url = urlparse(settings.STORE_URL)
+    if url.hostname not in ("127.0.0.1", "localhost"):
+        raise RuntimeError(f"the store at {settings.STORE_URL} isn't answering")
+    server = start_in_thread(url.hostname, url.port or 80)
+    logger.info("started the store on %s", settings.STORE_URL)
+    return server
