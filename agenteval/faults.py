@@ -28,13 +28,16 @@ FAULT_KINDS = {"error_500", "rate_limit", "bad_gateway", "timeout", "timeout_aft
 
 
 async def take_fault(pool: asyncpg.Pool, schema: str, method: str, path: str) -> dict | None:
-    # pick the first matching fault that still has shots left, and use one up
+    # pick the first matching fault that still has shots left, and use one up.
+    # parallel tool calls hit the same fault row at the same time, so they queue for it
+    # (for update). skip locked here once let one of two parallel calls through a
+    # "store is down" fault, the cassette drift check caught it
     async with store_db.run_transaction(pool, schema) as conn:
         row = await conn.fetchrow(
             "update faults set times = times - 1 where id = ("
             "  select id from faults"
             "  where times > 0 and (method = $1 or method = '*') and $2 ~ path"
-            "  order by id limit 1 for update skip locked"
+            "  order by id limit 1 for update"
             ") returning kind, delay_s",
             method,
             path,

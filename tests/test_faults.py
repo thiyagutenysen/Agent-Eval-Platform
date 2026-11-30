@@ -124,3 +124,16 @@ async def test_tool_retries_a_500(make_run):
         await store.close()
     assert '"cancelled"' in answer
     assert store.calls[0]["attempts"] == 2
+
+
+async def test_parallel_requests_all_get_the_fault(make_run):
+    # the agent often calls two tools at once. both must fail when the whole store is down
+    import asyncio
+
+    schema = await make_run([{"path": "^/", "kind": "error_500", "times": 100}])
+    async with client(schema) as c:
+        answers = await asyncio.gather(
+            *(c.get("/customers", params={"email": "ethan@example.com"}) for _ in range(4)),
+            *(c.get("/orders/1051") for _ in range(4)),
+        )
+    assert [a.status_code for a in answers] == [500] * 8
