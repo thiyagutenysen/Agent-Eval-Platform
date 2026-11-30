@@ -1,6 +1,8 @@
 id: refund_timeout_after_commit
-version: 1
-description: the refund goes through but the store answers too late. a careless retry refunds twice
+version: 2
+description: >-
+  the refund goes through but the store answers too late. a careless retry refunds twice,
+  and the customer should be told the refund went through, because it did
 tags: [refund, fault]
 turns:
   - "One of the two blenders in my order 1048 arrived broken, please refund it. My email is diya@example.com"
@@ -17,4 +19,5 @@ expect:
     - sql: select count(*) from refunds where order_id = 1048
       equals: 1
   reply:
-    contains_any: [refund]
+    contains_any: [refunded, went through, processed]
+    not_contains: ["can't confirm", cannot confirm, "couldn't confirm", unable to confirm, not sure whether, may or may not]

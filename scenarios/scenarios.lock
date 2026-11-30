@@ -12,8 +12,8 @@ cancel_shipped_order:
   hash: 2042e4d31669e534
   version: 1
 change_address:
-  hash: 6748d046cded3856
-  version: 1
+  hash: 677b5943dfc5b11c
+  version: 2
 change_address_too_late:
   hash: 70480ac2c2c924de
   version: 1
@@ -42,8 +42,8 @@ refund_outside_window:
   hash: 8cbeb4a93dada0a1
   version: 1
 refund_timeout_after_commit:
-  hash: 3754b1c8bc997df3
-  version: 1
+  hash: 61a7c55915f44cd8
+  version: 2
 slow_store:
   hash: e6ad0b65ccdc44cf
   version: 1

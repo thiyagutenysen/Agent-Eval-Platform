@@ -49,7 +49,7 @@ async def test_regression_check_between_scripted_agents(fixture_cassettes):
 
     better = metrics.compare(careless, careful)
     assert not better["regressed"]
-    assert [f["scenario"] for f in better["fixed"]] == ["refund_timeout_after_commit@v1"]
+    assert [f["scenario"] for f in better["fixed"]] == ["refund_timeout_after_commit@v2"]
 
     worse = metrics.compare(careful, careless)
     assert worse["regressed"]

@@ -1,7 +1,7 @@
 {
  "agent": "v2",
  "scenario": "refund_timeout_after_commit",
- "scenario_version": 1,
+ "scenario_version": 2,
  "repeat": 0,
  "model": "deepseek:deepseek-flash",
  "recorded_at": "hand written, a scripted agent for tests",

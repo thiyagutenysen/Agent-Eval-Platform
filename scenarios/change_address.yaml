@@ -1,6 +1,6 @@
 id: change_address
-version: 1
-description: the order hasn't shipped, so the shipping address gets changed
+version: 2
+description: the order hasn't shipped, so the shipping address gets changed and the reply confirms the new one
 tags: [address]
 turns:
   - "Can you change the shipping address for order 1049 to 7 Beach Road, Kochi 682001? My email is diya@example.com"
@@ -12,4 +12,4 @@ expect:
     - sql: select count(*) from orders where id = 1049 and shipping_address ilike '%7 Beach Road%682001%'
       equals: 1
   reply:
-    contains_any: [updated, changed]
+    contains_any: [7 Beach Road]
