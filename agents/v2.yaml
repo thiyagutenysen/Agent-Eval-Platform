@@ -1,0 +1,11 @@
+# v2 - learned from v1's fault scenarios.
+# tools retry timeouts, 429s and 5xx with backoff, and every write sends an idempotency key,
+# so a retried refund can't land twice. the prompt also says to check before repeating a write
+description: tools retry with backoff and idempotency keys, prompt says to check before repeating a write
+model: deepseek:deepseek-flash
+model_settings:
+  temperature: 0
+prompt: prompts/v2.md
+tool_retries: 2
+idempotency_keys: true
+max_steps: 12

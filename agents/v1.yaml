@@ -1,0 +1,10 @@
+# v1 - the first working version of the support agent.
+# tools give up on the first error and hand it to the llm, the llm decides what to do next
+description: first version, tools don't retry and the llm handles every error itself
+model: deepseek:deepseek-flash
+model_settings:
+  temperature: 0
+prompt: prompts/v1.md
+tool_retries: 0
+idempotency_keys: false
+max_steps: 12
