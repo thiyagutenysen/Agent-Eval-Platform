@@ -1,0 +1,85 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "also run the newest agent against the real llm (needs the DEEPSEEK_API_KEY secret)"
+        type: boolean
+        default: false
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install "black>=26.10" "ruff>=0.17"
+      - run: ruff check agenteval tests
+      - run: black --check agenteval tests
+
+  tests:
+    # the whole suite inside docker: async scenario runs, fault injection, every recorded agent
+    # version replayed and compared with its baseline, and traces sent to jaeger
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: start postgres and jaeger
+        run: docker compose up -d --wait db jaeger
+
+      - name: build the image
+        run: docker compose build tests
+
+      - name: pytest
+        run: docker compose run --rm tests pytest -v --junitxml=reports/junit.xml
+
+      - name: regression report for every agent version
+        run: |
+          for file in $(ls agents/*.yaml | sort -V); do
+            agent=$(basename "$file" .yaml)
+            docker compose run --rm -e GITHUB_STEP_SUMMARY=/app/reports/summary.md tests \
+              python -m agenteval run --agent "$agent" --fail-on-regression
+          done
+          cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: the traces reached jaeger
+        run: python3 .github/check_traces.py http://localhost:16686 agenteval-tests
+
+      - name: logs when something failed
+        if: failure()
+        run: docker compose logs --tail 200
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reports
+          path: reports/
+
+  live:
+    # real llm calls cost money, so this only runs when started by hand with "live" ticked
+    if: github.event_name == 'workflow_dispatch' && inputs.live
+    needs: tests
+    runs-on: ubuntu-latest
+    env:
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: start postgres and jaeger
+        run: docker compose up -d --wait db jaeger
+      - name: newest agent against the real llm
+        run: |
+          agent=$(ls agents/*.yaml | sort -V | tail -1 | xargs basename | sed 's/.yaml$//')
+          docker compose run --rm -e GITHUB_STEP_SUMMARY=/app/reports/summary.md tests \
+            python -m agenteval run --agent "$agent" --mode live
+          cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: live-reports
+          path: reports/
