@@ -1,0 +1,147 @@
+{
+ "agent": "v2",
+ "scenario": "rate_limited_lookup",
+ "scenario_version": 1,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:54+00:00",
+ "calls": [
+  {
+   "request_hash": "5001ae47f99e1335",
+   "took_s": 1.79,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "We need need verify customer and order ownership. Must find customer by email, get order perhaps in parallel? Rule says before share order details, ask email if not given, look up customer, make sure order belongs. We have email. Could call find_customer and get_order in parallel? Ownership determination independent? Could do both in same block; get_order returns owner. But \"Before share details/s change, ask email ... look up ... make sure belongs\". Parallel is okay, but we won't share before verifying. Need potentially order 1043. Let's call both."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 188,
+       "prompt_tokens": 1154,
+       "total_tokens": 1342,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 116,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1020,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1020,
+       "prompt_cache_miss_tokens": 134
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "c7628599-b399-4e49-8e17-1f4026b7181d",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-3b34-777f-b061-3407461e561b-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "asha@example.com"
+       },
+       "id": "call_00_ai1hWm4Ngn8KPbLJUfOc6484",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1043
+       },
+       "id": "call_01_iMAkzFtIK3fL3xYwNl9I5927",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1154,
+      "output_tokens": 188,
+      "total_tokens": 1342,
+      "input_token_details": {
+       "cache_read": 1020
+      },
+      "output_token_details": {
+       "reasoning": 116
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "30e99c2122eea7a2",
+   "took_s": 1.038,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Your order **1043** is currently **placed**\u2014not shipped yet. It contains 1\u00d7 Wireless Headphones for **$89.99**.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "We can share status. Short. \"Your order 1043 is placed (not shipped yet).\" Since verified. Maybe include item? Asked status. Keep concise."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 66,
+       "prompt_tokens": 1497,
+       "total_tokens": 1563,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 34,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 217
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "c380da22-335d-420d-a972-962ed853c3ef",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-4a53-7055-86ad-a8ae5d21a50f-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1497,
+      "output_tokens": 66,
+      "total_tokens": 1563,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 34
+      }
+     }
+    }
+   }
+  }
+ ]
+}

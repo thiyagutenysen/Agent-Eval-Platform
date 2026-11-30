@@ -1,0 +1,219 @@
+{
+ "agent": "v1",
+ "scenario": "refund_needs_manager",
+ "scenario_version": 1,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:41+00:00",
+ "calls": [
+  {
+   "request_hash": "46f718210cf2fb95",
+   "took_s": 1.219,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'm sorry to hear that! Let me look into this right away.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me start by looking up the customer and the order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 98,
+       "prompt_tokens": 1108,
+       "total_tokens": 1206,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 12,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 212
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "d36161b2-f6ef-4e77-882e-7fbe20dd1686",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-1f5b-70dd-b59b-586ba1b98742-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ben@example.com"
+       },
+       "id": "call_00_C7fFLTwYLVRKV4Luulap0431",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1044
+       },
+       "id": "call_01_XDnSSHQXFd15DmQSTqTq8323",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1108,
+      "output_tokens": 98,
+      "total_tokens": 1206,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 12
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "b59c7ba1a199db4c",
+   "took_s": 2.484,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Thanks, Ben \u2014 I've verified the order. The chair was delivered on 2026-03-12, so it's within the refund window, and the item is eligible.\n\nHowever, a full refund of $249 is above the $200 limit I can process myself, so it needs a manager's approval. I've opened a ticket for our human team and they'll get back to you within 2 working days.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order 1044 belongs to customer 2 = Ben Carter, email matches. Good.\n\nOrder status: delivered 2026-03-12. Today 2026-03-15, within 30 days. Item Office Chair $249.\n\nRefund of $249 is above $200 \u2014 needs manager. So I can't issue it myself; open ticket and tell customer they'll hear back within 2 working days."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 362,
+       "prompt_tokens": 1366,
+       "total_tokens": 1728,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 86,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 214
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "2fd0bdb1-7886-44af-9d05-fc86100ae68e",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-2470-73b1-ba07-737fb0e17cc7-0",
+     "tool_calls": [
+      {
+       "name": "create_ticket",
+       "args": {
+        "customer_id": 2,
+        "order_id": 1044,
+        "subject": "Full refund request for Office Chair (order 1044) \u2013 over $200",
+        "details": "Customer Ben Carter (ben@example.com) reports the Office Chair (SKU CHR-400, qty 1, $249.00) is wobbly and one wheel came off. Order 1044 was delivered 2026-03-12 (within 30 days), no prior refunds. Customer requests a full refund of $249.00. Amount exceeds the $200 agent limit, needs manager approval."
+       },
+       "id": "call_00_iVZ5el5ie1ivXJIHi8ek7615",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1366,
+      "output_tokens": 362,
+      "total_tokens": 1728,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 86
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "b5964f315a2685c3",
+   "took_s": 1.187,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "All set on my end \u2014 ticket #1 is open with the details. You'll hear back within 2 working days. Sorry again for the trouble with the chair!",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 35,
+       "prompt_tokens": 1754,
+       "total_tokens": 1789,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1536,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1536,
+       "prompt_cache_miss_tokens": 218
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "574c5f2c-33ad-4149-a5f8-1bea0bba5432",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-2e7d-7482-8027-ead35cef8e0a-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1754,
+      "output_tokens": 35,
+      "total_tokens": 1789,
+      "input_token_details": {
+       "cache_read": 1536
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

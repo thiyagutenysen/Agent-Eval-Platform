@@ -1,0 +1,208 @@
+{
+ "agent": "v1",
+ "scenario": "list_my_orders",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:17+00:00",
+ "calls": [
+  {
+   "request_hash": "8ca4329e3af7c6fa",
+   "took_s": 0.989,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "We need respond. Need find customer by email, then list orders. We can call find first, then list dependent. Use commentary tool."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 71,
+       "prompt_tokens": 1096,
+       "total_tokens": 1167,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 28,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 200
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "db87d249-3c56-428f-92f9-a1aaa87701d6",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-ca74-70ba-b7ef-0b8acd174b2d-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ethan@example.com"
+       },
+       "id": "call_00_dzIAeY0p4oDzQYxQg0Ta6137",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1096,
+      "output_tokens": 71,
+      "total_tokens": 1167,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 28
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "6766f345199294f0",
+   "took_s": 0.703,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Now list orders customer 5."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 47,
+       "prompt_tokens": 1204,
+       "total_tokens": 1251,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 7,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 180
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "49faa824-b7bb-46d6-b269-fe1c6b577ff2",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-ce6b-72a5-a7bc-68b285ae3fe6-0",
+     "tool_calls": [
+      {
+       "name": "list_orders",
+       "args": {
+        "customer_id": 5
+       },
+       "id": "call_00_xL2rCpYONcrH0SZXlnlM5937",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1204,
+      "output_tokens": 47,
+      "total_tokens": 1251,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 7
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "a4bd818a0f152bd7",
+   "took_s": 0.749,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Ethan! You have 2 orders:\n\n- **Order #1050** \u2014 Delivered \u2014 **$84.98** (placed March 6)\n- **Order #1051** \u2014 Placed \u2014 **$89.99** (placed today)",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Need reply short friendly with orders. Include status and total perhaps dates. No extra."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 71,
+       "prompt_tokens": 1333,
+       "total_tokens": 1404,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 17,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 181
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "3094f525-690d-4325-b65b-721c0cd27010",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-d153-76d7-bc67-391ffff8506e-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1333,
+      "output_tokens": 71,
+      "total_tokens": 1404,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 17
+      }
+     }
+    }
+   }
+  }
+ ]
+}

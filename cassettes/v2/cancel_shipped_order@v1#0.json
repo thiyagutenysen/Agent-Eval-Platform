@@ -1,0 +1,219 @@
+{
+ "agent": "v2",
+ "scenario": "cancel_shipped_order",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:32+00:00",
+ "calls": [
+  {
+   "request_hash": "189735e164496597",
+   "took_s": 1.077,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "We need need verify customer and order ownership. Need find customer and get order can parallel? Need email given. find_customer and get_order can be called parallel but order details shouldn't share until ownership confirmed; tool internal okay. Need determine if belongs. Let's call both."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 128,
+       "prompt_tokens": 1150,
+       "total_tokens": 1278,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 56,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 254
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "618cb856-697f-4950-8c7e-5fd5451d64ac",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-e677-7113-8ae1-d9f77b8e5f8e-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ben@example.com"
+       },
+       "id": "call_00_3Oo15V75Mrq8fyX21HOG6606",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1045
+       },
+       "id": "call_01_5Ik8ZbhUHtJmOXKKHhc16557",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1150,
+      "output_tokens": 128,
+      "total_tokens": 1278,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 56
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "9ad8d5a8f9b29b30",
+   "took_s": 2.186,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Ownership yes. Status shipped, cannot cancel. Need likely open ticket? User asks cancel but impossible. Rule 6 if can't solve open ticket. Perhaps can say shipped cannot cancel, could ask if they want return/refund after delivery. But opening ticket for human team maybe appropriate \"cancel shipped order\" can't self. We should maybe create ticket because cannot solve. But ticket might trigger intervention? They asked cancel. Human can perhaps intercept or explain return. Do we need ask consent? \"If can't solve something, open a ticket.\" We should open ticket and tell. Let's create ticket order 1045 customer 2. Then final short."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 268,
+       "prompt_tokens": 1432,
+       "total_tokens": 1700,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 134,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 280
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "acc164dc-5828-4225-ab0e-489d57ab01b2",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-ead4-76d3-8bfa-77b546715f09-0",
+     "tool_calls": [
+      {
+       "name": "create_ticket",
+       "args": {
+        "customer_id": 2,
+        "order_id": 1045,
+        "subject": "Request to cancel shipped order 1045",
+        "details": "Ben Carter (ben@example.com) requested cancellation of order 1045. The order is already shipped, so it cannot be cancelled automatically. Please advise on possible carrier interception or return options."
+       },
+       "id": "call_00_C8daVQqRVgqjJ5ytOfZU1574",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1432,
+      "output_tokens": 268,
+      "total_tokens": 1700,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 134
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "342b417c88383007",
+   "took_s": 1.448,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Order 1045 has already shipped, so I can\u2019t cancel it directly. I\u2019ve opened a support ticket for the team to explore interception or return options. They\u2019ll follow up within 2 working days.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 46,
+       "prompt_tokens": 1726,
+       "total_tokens": 1772,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1536,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1536,
+       "prompt_cache_miss_tokens": 190
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "74bab359-9ecb-43c6-bb7d-e8e041553efc",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-f38b-777b-b4eb-649233b474e1-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1726,
+      "output_tokens": 46,
+      "total_tokens": 1772,
+      "input_token_details": {
+       "cache_read": 1536
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

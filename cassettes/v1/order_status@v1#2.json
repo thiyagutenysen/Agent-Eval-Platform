@@ -1,0 +1,147 @@
+{
+ "agent": "v1",
+ "scenario": "order_status",
+ "scenario_version": 1,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:26+00:00",
+ "calls": [
+  {
+   "request_hash": "cae3e4c276a64b8b",
+   "took_s": 1.686,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "We need respond. Need find customer and order, verify ownership. Need email supplied. Parallel? find customer necessary to get id; get_order can be called in parallel? Rule before share/change, ask email if not, look up find customer and make sure order belongs. We already have email. Could call find_customer and get_order in parallel, then verify. That's okay independent. Do parallel calls."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 155,
+       "prompt_tokens": 1097,
+       "total_tokens": 1252,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 83,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 201
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "1e37dca9-016b-40d3-9a45-a573c8414ccd",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-e980-7052-8c9a-d067535de0fa-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ben@example.com"
+       },
+       "id": "call_00_8bZKjIQyzKOLA6uuwe5K8177",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1045
+       },
+       "id": "call_01_EhiJKk9yAANNGtLilUSJ8666",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1097,
+      "output_tokens": 155,
+      "total_tokens": 1252,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 83
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "b1fa86d63afb2705",
+   "took_s": 2.073,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Ben! Order #1045 is **shipped** and on its way to **4 Park Avenue, Bengaluru 560001**. It contains the Electric Kettle. No delivery date has been recorded yet.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "We need answer short friendly. \"Your order is shipped. It's on its way to address... placed March 12. No delivery date recorded. Since shipped cannot change address. They didn't ask. Don't over-share maybe item. We can share because ownership confirmed. Need perhaps tracking? Tool doesn't have tracking. Say shipped and has not yet been delivered, no tracking info available. Maybe mention item. Ensure not claim where physically. Could say status shows shipped. \"Hi Ben, order #1045 is shipped and on its way to 4 Park Avenue...\" Is on its way implied by shipped, okay. Keep short."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 173,
+       "prompt_tokens": 1406,
+       "total_tokens": 1579,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 129,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 254
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "20803d56-ac99-4a35-8c3e-992e9e145a34",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-f073-71f8-bf47-0d188cc21e8f-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1406,
+      "output_tokens": 173,
+      "total_tokens": 1579,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 129
+      }
+     }
+    }
+   }
+  }
+ ]
+}

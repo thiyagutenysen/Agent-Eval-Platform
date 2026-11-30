@@ -1,0 +1,147 @@
+{
+ "agent": "v1",
+ "scenario": "cancel_shipped_order",
+ "scenario_version": 1,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:11+00:00",
+ "calls": [
+  {
+   "request_hash": "7663f7364446c0ee",
+   "took_s": 1.284,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look up your account and that order.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 90,
+       "prompt_tokens": 1092,
+       "total_tokens": 1182,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 9,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 196
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "d1020c5f-ffaa-45f1-84c0-c06d53f87e57",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-accf-7758-9b26-5bf6ee0458af-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ben@example.com"
+       },
+       "id": "call_00_YuRqkOXJlBlYFUZuM4OU5901",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1045
+       },
+       "id": "call_01_3Q0knxIsMCfDa3HDd0N94063",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1092,
+      "output_tokens": 90,
+      "total_tokens": 1182,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 9
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "2d709f85f309fe1d",
+   "took_s": 2.45,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Ben \u2014 I found order 1045 (Electric Kettle, $29.99). Unfortunately it's already **shipped**, so I can't cancel it \u2014 cancellations only work while an order is placed or packed.\n\nA couple of options:\n- Refuse the delivery when it arrives, or\n- I can open a ticket for the human team to look into it.\n\nWould you like me to open that ticket?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order 1045 belongs to customer 2 (Ben Carter) \u2014 matches. Status is \"shipped\", so it can't be cancelled (only placed or packed).\n\nOptions: ticket? The rule says if I can't solve something, open a ticket. Let me tell the customer it's shipped and can't be cancelled. Could offer a ticket. Let me offer. Maybe just inform and ask if they want a ticket. I'll keep short. I could open a ticket proactively? Better to ask what they'd like \u2014 but rule 6 says if I can't solve something, open a ticket. I'd rather inform first and ask if they want me to open a ticket. Actually, cancelling isn't possible since it's shipped; I can offer to open a ticket. I'll inform and offer.\n\nLet me be helpful: mention it's already shipped and can't be cancelled, but once delivered they can contact us... Actually refunds only for items with a problem. I'll offer a ticket."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 291,
+       "prompt_tokens": 1336,
+       "total_tokens": 1627,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 204,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 184
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "c6e1e552-5830-4bd2-b04c-52144dba36bf",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-b1fe-719b-8770-4f859a86391e-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1336,
+      "output_tokens": 291,
+      "total_tokens": 1627,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 204
+      }
+     }
+    }
+   }
+  }
+ ]
+}

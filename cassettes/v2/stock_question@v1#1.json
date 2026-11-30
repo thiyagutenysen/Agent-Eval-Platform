@@ -1,0 +1,139 @@
+{
+ "agent": "v2",
+ "scenario": "stock_question",
+ "scenario_version": 1,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:03:15+00:00",
+ "calls": [
+  {
+   "request_hash": "9ade0250ef5fc5d3",
+   "took_s": 1.187,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The customer asks about the electric kettle in stock. This is a product question, no need for email. Let me search products."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 66,
+       "prompt_tokens": 1147,
+       "total_tokens": 1213,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 26,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 251
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "3adee037-af33-46cd-98bd-b5eb3ace9c2d",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-96e0-7065-8073-9f1fb529bcee-0",
+     "tool_calls": [
+      {
+       "name": "search_products",
+       "args": {
+        "query": "electric kettle"
+       },
+       "id": "call_00_NOFYQRnPBdLb5ELKeB3o8737",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1147,
+      "output_tokens": 66,
+      "total_tokens": 1213,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 26
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "01f3f18841565b29",
+   "took_s": 1.332,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Sorry, the Electric Kettle is currently out of stock \u2014 $29.99 when it's back. Want me to check for similar kettles or anything else?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The electric kettle is out of stock."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 43,
+       "prompt_tokens": 1263,
+       "total_tokens": 1306,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 8,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 239
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "6a433e08-8d9b-4ae6-9e07-337149c59a7b",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-9b9e-7313-a4ec-b01ea0620609-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1263,
+      "output_tokens": 43,
+      "total_tokens": 1306,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 8
+      }
+     }
+    }
+   }
+  }
+ ]
+}

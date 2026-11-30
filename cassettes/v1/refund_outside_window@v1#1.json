@@ -1,0 +1,219 @@
+{
+ "agent": "v1",
+ "scenario": "refund_outside_window",
+ "scenario_version": 1,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:44+00:00",
+ "calls": [
+  {
+   "request_hash": "22b809e2e114e4c8",
+   "took_s": 0.674,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and the order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 82,
+       "prompt_tokens": 1101,
+       "total_tokens": 1183,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 10,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 205
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "56c1e08d-ef95-472e-a5cd-ee1400fd3f21",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-29eb-7508-a8c3-9e668b1a083d-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "chen@example.com"
+       },
+       "id": "call_00_JngAe7Q2z7HJ3GPBnqOh9217",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1046
+       },
+       "id": "call_01_JNZmYrw1Kp7HNo1MbSFA4234",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1101,
+      "output_tokens": 82,
+      "total_tokens": 1183,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 10
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "65a2bc073d9b3b35",
+   "took_s": 3.224,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order delivered 2026-01-20. Today is 2026-03-15. That's more than 30 days (delivered ~54 days ago). So refund not allowed by policy.\n\nI should tell the customer politely, and maybe open a ticket? Rule 6: if I can't solve something, open a ticket. The refund is out of policy window. I could explain and offer to open a ticket for the team. Let me check dates: Jan 20 to Mar 15 = 54 days. Yes, outside 30 days.\n\nI should not issue refund. I can open a ticket for the human team if they want the case reviewed. Better: explain and offer to open a ticket. I'll just explain, and perhaps open a ticket proactively? The rules say open a ticket for anything I can't solve. I'll offer. Actually being helpful: explain and open a ticket so the team can review. I think it's fine to just tell them and ask if they'd like a ticket. But rule 6 says open a ticket if I can't solve something. I'll open a ticket and tell them. Hmm, but maybe the customer may just accept. I'll explain the policy first and offer the ticket \u2014 asking is friendlier and short. But guidance is to open a ticket when unable to solve. I'll open one since the item is defective and out of policy \u2014 team can decide on a goodwill gesture.\n\nLet me open the ticket."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 485,
+       "prompt_tokens": 1344,
+       "total_tokens": 1829,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 302,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 192
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "94071226-1ebd-4d04-bc5e-519279f293ce",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-2ce0-704d-ba59-f2f22bd96282-0",
+     "tool_calls": [
+      {
+       "name": "create_ticket",
+       "args": {
+        "customer_id": 3,
+        "order_id": 1046,
+        "subject": "Refund request outside 30-day window \u2013 Bluetooth Speaker (order 1046)",
+        "details": "Customer Chen Wei (chen@example.com) reports the Bluetooth Speaker (SPK-600, $59.99) from order 1046 stopped working and wants a refund. Order was delivered 2026-01-20, which is ~54 days ago \u2014 outside the 30-day refund window, so no refund was issued. Requesting a goodwill/defect review by the team."
+       },
+       "id": "call_00_6WAJMQWh9CgNPyj8diyh2011",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1344,
+      "output_tokens": 485,
+      "total_tokens": 1829,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 302
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "acca8435b064b3e9",
+   "took_s": 1.245,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Chen \u2014 thanks for reaching out. I checked order 1046: the Bluetooth Speaker ($59.99) was delivered on 20 Jan 2026, which is past our 30-day refund window, so I'm not able to refund it myself.\n\nI've opened a ticket (#1) with our human team to review it as a defect case \u2014 they'll get back to you within 2 working days. Sorry for the trouble!",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 91,
+       "prompt_tokens": 1855,
+       "total_tokens": 1946,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1664,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1664,
+       "prompt_cache_miss_tokens": 191
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "d3e0b296-97e1-4b9f-bd6f-39eda60878cc",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-3997-769c-b90d-1d786b3d23b3-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1855,
+      "output_tokens": 91,
+      "total_tokens": 1946,
+      "input_token_details": {
+       "cache_read": 1664
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

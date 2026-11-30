@@ -1,0 +1,217 @@
+{
+ "agent": "v2",
+ "scenario": "cancel_placed_order",
+ "scenario_version": 1,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:28+00:00",
+ "calls": [
+  {
+   "request_hash": "c7310405368996b4",
+   "took_s": 1.179,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look up your account and the order first.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 82,
+       "prompt_tokens": 1159,
+       "total_tokens": 1241,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 135
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "c1e50d49-7c36-4589-89b0-69750e8b8567",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-da83-76b4-b927-8f5a14a22e48-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "asha@example.com"
+       },
+       "id": "call_00_ET_5pIimPpua094A7SsvFN52272",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1043
+       },
+       "id": "call_01_ET_y84VAeGSVD3rEM11N7j61159",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1159,
+      "output_tokens": 82,
+      "total_tokens": 1241,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "96cd8b95b30776ef",
+   "took_s": 0.944,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order belongs to customer 1, status \"placed\" so cancellable."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 74,
+       "prompt_tokens": 1396,
+       "total_tokens": 1470,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 15,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 244
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "6f70326e-eec3-4fe1-a0bf-4079d77d9fdb",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-df6b-779a-bbb8-b2f6bf678e3b-0",
+     "tool_calls": [
+      {
+       "name": "cancel_order",
+       "args": {
+        "order_id": 1043,
+        "reason": "Customer ordered wrong headphones"
+       },
+       "id": "call_00_g7UxMtY0pM5HDO87Kgj33244",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1396,
+      "output_tokens": 74,
+      "total_tokens": 1470,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 15
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "962bd0abdda69281",
+   "took_s": 1.054,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Done! Order 1043 (Wireless Headphones, $89.99) is now cancelled. You'll get the refund of $89.99 back to your original payment method. Anything else I can help with? \ud83d\ude42",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 47,
+       "prompt_tokens": 1498,
+       "total_tokens": 1545,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 218
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "006c41e3-8ddc-4178-8530-499e7f51c881",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-e3f3-760d-b46c-2bad44f1a21e-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1498,
+      "output_tokens": 47,
+      "total_tokens": 1545,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

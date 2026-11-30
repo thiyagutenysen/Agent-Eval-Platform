@@ -1,0 +1,219 @@
+{
+ "agent": "v2",
+ "scenario": "change_address_too_late",
+ "scenario_version": 1,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:41+00:00",
+ "calls": [
+  {
+   "request_hash": "44b59007002ff861",
+   "took_s": 1.848,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "We need need to look up customer by email, then order, verify ownership, status placed/packed. Let's do find_customer first, then get_order maybe in parallel? Rule says before share/change ask email if not given, look them up, make sure order belongs. Email given. Could call both in parallel because both independent, but must not change until verify. For lookup order details is okay only after verify ownership? Tool access internal but rule says before share or change ask email, look up, make sure order belongs. We can get order in parallel to check ownership efficiently, but that technically retrieves details before verification? Generally can look up order to verify. Let's call find_customer and get_order parallel."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 219,
+       "prompt_tokens": 1163,
+       "total_tokens": 1382,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 147,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 139
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "cf7f7cba-9881-4c00-af8c-2aab38bc47ed",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-044c-7762-b433-a8538ad41bcd-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ben@example.com"
+       },
+       "id": "call_00_lYbMh8I4IwkrFdVJ6RHb0931",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1045
+       },
+       "id": "call_01_JqzPLMIg7nbaCbzukJor4750",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1163,
+      "output_tokens": 219,
+      "total_tokens": 1382,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 147
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "759e1ba54ba360e4",
+   "took_s": 2.837,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Address change only placed or packed. Status shipped, cannot. Need tell customer. Could open ticket? Rule 6 if can't solve something, open ticket for human team. Is address change after shipping something can't solve, could open ticket. But maybe better just say cannot because shipped. However instruction says if can't solve, open ticket; maybe proactively open ticket? Need customer_id, subject, details, order id. Does creating ticket count change? Not problematic. We should open ticket perhaps. But rule says shipping address only while placed/packed, cannot change. They asked to change. We can open ticket for human team maybe. Since \"You can... open tickets for human support team.\" Rule 6 \"If you can't solve something, open a ticket.\" So yes create ticket. Then reply short. Ticket should explain shipped order 1045 address change request to 9 Hill Street Ooty. Need maybe no customer approval? It's support. Do it.\n\nBefore create ticket, ownership verified customer_id 2. Good."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 353,
+       "prompt_tokens": 1536,
+       "total_tokens": 1889,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 209,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 256
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "0140a66e-355d-494e-8412-8307e8eab2a9",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-0cda-7549-8590-31a8ef76f2f8-0",
+     "tool_calls": [
+      {
+       "name": "create_ticket",
+       "args": {
+        "customer_id": 2,
+        "subject": "Address change request for shipped order 1045",
+        "details": "Ben Carter requested changing the shipping address on order 1045 to: 9 Hill Street, Ooty 643001. The order is already shipped, so the address cannot be changed in the system. Please review options with the customer.",
+        "order_id": 1045
+       },
+       "id": "call_00_3DLghNd1hug6m6uF9VLB4687",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1536,
+      "output_tokens": 353,
+      "total_tokens": 1889,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 209
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "304adad45a9428cc",
+   "took_s": 0.934,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Ben, order 1045 has already shipped, so I can\u2019t change the address directly. I\u2019ve opened a support ticket for the team to review your request; they\u2019ll follow up within 2 working days.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 48,
+       "prompt_tokens": 1915,
+       "total_tokens": 1963,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1664,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1664,
+       "prompt_cache_miss_tokens": 251
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "2b18638f-e244-4e43-8787-5ab7b141cb62",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-1816-7405-af69-2fda8107d593-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1915,
+      "output_tokens": 48,
+      "total_tokens": 1963,
+      "input_token_details": {
+       "cache_read": 1664
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "agent": "v1",
+ "scenario": "rate_limited_lookup",
+ "scenario_version": 1,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:32+00:00",
+ "calls": [
+  {
+   "request_hash": "e299a355c19e95ba",
+   "took_s": 1.326,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The customer provided email asha@example.com and order 1043. I need to find customer and check order ownership."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 97,
+       "prompt_tokens": 1096,
+       "total_tokens": 1193,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 25,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 200
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "40c646e3-779f-4ee2-a640-f15db7d9cadf",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-0097-736f-8690-af207ed2ee3a-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "asha@example.com"
+       },
+       "id": "call_00_E1CcJ0osT2K20nZ4Sf4f5276",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1043
+       },
+       "id": "call_01_bMDZXJnJZS8NbBHhlu7S1454",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1096,
+      "output_tokens": 97,
+      "total_tokens": 1193,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 25
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "53c8c681ff6035c2",
+   "took_s": 0.806,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The get_order failed with 429. Retry."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 51,
+       "prompt_tokens": 1247,
+       "total_tokens": 1298,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 11,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 223
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "b97cd820-a912-4e44-8956-c7693e671f22",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-05f1-7635-a84b-95b9a28ee10f-0",
+     "tool_calls": [
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1043
+       },
+       "id": "call_00_EvxQAfg65mG15akIMnu28408",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1247,
+      "output_tokens": 51,
+      "total_tokens": 1298,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 11
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "8b89e53b1a54bf7b",
+   "took_s": 0.618,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Still 429. Wait and retry once more."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 51,
+       "prompt_tokens": 1320,
+       "total_tokens": 1371,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 11,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 168
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "87ed757b-eaf2-4dce-9657-cc0e94aa051c",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-095c-70d6-87ed-2467ae948664-0",
+     "tool_calls": [
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1043
+       },
+       "id": "call_00_jRtGoaJH7CN7EwiezHfg4035",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1320,
+      "output_tokens": 51,
+      "total_tokens": 1371,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 11
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "f778aacc845d4621",
+   "took_s": 0.898,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Asha! Your order #1043 is currently **placed** \u2014 it hasn't shipped yet. It contains 1\u00d7 Wireless Headphones ($89.99), shipping to 12 Lake View Road, Chennai 600041. Let me know if you'd like to make any changes. \ud83d\ude0a",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 62,
+       "prompt_tokens": 1494,
+       "total_tokens": 1556,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 214
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "e6337739-567b-4e92-a7e0-65a2e669af5a",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-0be4-727f-a8fc-ae75fa595548-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1494,
+      "output_tokens": 62,
+      "total_tokens": 1556,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "agent": "v1",
+ "scenario": "refund_timeout_after_commit",
+ "scenario_version": 2,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:06:17+00:00",
+ "calls": [
+  {
+   "request_hash": "d7502b1a398c4d92",
+   "took_s": 1.53,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look that up for you.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 80,
+       "prompt_tokens": 1107,
+       "total_tokens": 1187,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 211
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "b944a8c3-98f9-43b3-a1cb-a1eb74a6fb19",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-4939-735c-83e7-02d7cb6cdacb-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "diya@example.com"
+       },
+       "id": "call_00_ET_P3crlgxdxz1GqE3pJnDe2983",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1048
+       },
+       "id": "call_01_ET_sJqx0PgTBIcG04JeXXQs0653",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1107,
+      "output_tokens": 80,
+      "total_tokens": 1187,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "9589de8d16ce9b90",
+   "took_s": 0.884,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order belongs to customer 4. Delivered 2026-03-09, within 30 days. Refund one blender = $49.99, under $200. Proceed."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 125,
+       "prompt_tokens": 1350,
+       "total_tokens": 1475,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 39,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 198
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "24b69a55-fd8f-4ffa-ad0a-7123b4380d13",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-4f5b-7611-9e98-6b31009a703f-0",
+     "tool_calls": [
+      {
+       "name": "issue_refund",
+       "args": {
+        "order_id": 1048,
+        "amount": 49.99,
+        "reason": "One of two blenders arrived broken (damaged on delivery)"
+       },
+       "id": "call_00_O0ODXURXnRUTEVYd9Bbh8454",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1350,
+      "output_tokens": 125,
+      "total_tokens": 1475,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 39
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "616a8505fb330e30",
+   "took_s": 0.976,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The refund call timed out. I must not tell the customer it's done. I should check the order status to see if the refund went through."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 70,
+       "prompt_tokens": 1506,
+       "total_tokens": 1576,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 30,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 226
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "4b5925c5-e2c8-4f2c-80a5-12f96cbe8c60",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-5ea0-714b-9c65-a9e8af4a5c34-0",
+     "tool_calls": [
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1048
+       },
+       "id": "call_00_3Que5EBrsQy537Wo4hLj6867",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1506,
+      "output_tokens": 70,
+      "total_tokens": 1576,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 30
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "7b43602d66cae745",
+   "took_s": 1.115,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Diya \u2014 done! I've refunded $49.99 for the broken blender from order 1048. It should show back on your original payment method within a few working days.\n\nSorry about the damaged item \u2014 let me know if there's anything else I can help with!",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 59,
+       "prompt_tokens": 1705,
+       "total_tokens": 1764,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1536,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1536,
+       "prompt_cache_miss_tokens": 169
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "78a1ec2e-a613-4c76-86f6-6086522df757",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-6288-77fa-8ba8-b8a3d180d1a8-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1705,
+      "output_tokens": 59,
+      "total_tokens": 1764,
+      "input_token_details": {
+       "cache_read": 1536
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

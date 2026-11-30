@@ -1,0 +1,147 @@
+{
+ "agent": "v2",
+ "scenario": "change_address_too_late",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:37+00:00",
+ "calls": [
+  {
+   "request_hash": "44b59007002ff861",
+   "took_s": 1.307,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look up your account and the order.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer first, then the order. Both can be done in parallel? The order lookup doesn't depend on customer. Yes, independent. Let me call both."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 118,
+       "prompt_tokens": 1163,
+       "total_tokens": 1281,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 37,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 139
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "e2abb40d-081f-4a3c-a90b-48942bd95dbb",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-fa77-7738-9531-4b8b201df5f3-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ben@example.com"
+       },
+       "id": "call_00_BylYFyKd5ZbBGvDEcxBg8347",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1045
+       },
+       "id": "call_01_nmpnGvbjHKEX9j0jV6pS9675",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1163,
+      "output_tokens": 118,
+      "total_tokens": 1281,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 37
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "14868d3ce24cf8e7",
+   "took_s": 2.785,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Sorry, Ben \u2014 order 1045 has already shipped, so I can't change the address on it anymore (that's only possible while an order is placed or packed). It's currently going to 4 Park Avenue, Bengaluru 560001.\n\nWould you like me to open a ticket so our human team can try to redirect it with the carrier?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The order belongs to Ben (customer_id 2). Status is shipped \u2014 address changes only work while placed or packed. So I can't change it.\n\nI should tell the customer. Could offer to open a ticket? Rule 6: if I can't solve something, open a ticket. But maybe just inform them. Perhaps opening a ticket is a good idea\u2014but shipping address changes on shipped orders generally can't be done. I'll inform and offer help/redirect. Let me just tell them it's already shipped. Maybe ask if they want a ticket? Keep short. I'll offer to open a ticket for the human team. Actually rule 6 says open a ticket if I can't solve it. But address can't be changed on shipped orders \u2014 it's a definitive answer. I'll mention I could open a ticket if they want to try intercepting. Better: just inform, offer ticket.\n\nI'll say: Sorry, order 1045 already shipped so I can't change the address. Would you like me to open a ticket so the team can try to redirect it with the carrier?"
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 297,
+       "prompt_tokens": 1435,
+       "total_tokens": 1732,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 224,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 155
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "31ebd934-a1e8-4775-99af-19e3f0301681",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-004a-76bf-ac02-da757ac63a26-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1435,
+      "output_tokens": 297,
+      "total_tokens": 1732,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 224
+      }
+     }
+    }
+   }
+  }
+ ]
+}

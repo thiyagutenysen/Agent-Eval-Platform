@@ -1,0 +1,147 @@
+{
+ "agent": "v2",
+ "scenario": "order_status",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:44+00:00",
+ "calls": [
+  {
+   "request_hash": "fa8d0f36e42b006f",
+   "took_s": 0.788,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look that up for you.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 88,
+       "prompt_tokens": 1155,
+       "total_tokens": 1243,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 9,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 259
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "c1352b6e-c67b-40e9-875a-106d9cb48303",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-1d3e-74ca-9e71-defcd610e511-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ben@example.com"
+       },
+       "id": "call_00_A0e7ZvuUjXYSzrfneDuM0361",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1045
+       },
+       "id": "call_01_PzjVQ46pxX0HU3nTBqEH3304",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1155,
+      "output_tokens": 88,
+      "total_tokens": 1243,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 9
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "e2d0ce594feebc73",
+   "took_s": 1.305,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Ben! Your order 1045 is on its way \ud83d\ude9a\n\n- **Item:** Electric Kettle (KTL-200) \u00d7 1 \u2014 $29.99\n- **Status:** Shipped\n- **Shipping to:** 4 Park Avenue, Bengaluru 560001\n- **Placed:** 2026-03-12\n\nIt hasn't been delivered yet, so no delivery date is recorded. Let me know if you'd like anything else!",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The order belongs to Ben Carter (customer_id 2). Status shipped. Give info."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 117,
+       "prompt_tokens": 1397,
+       "total_tokens": 1514,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 18,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 245
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "f3079304-adac-4bec-9aa6-dff738ba2ca6",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-207a-76ee-a017-0bd094df894c-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1397,
+      "output_tokens": 117,
+      "total_tokens": 1514,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 18
+      }
+     }
+    }
+   }
+  }
+ ]
+}

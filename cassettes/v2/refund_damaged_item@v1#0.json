@@ -1,0 +1,218 @@
+{
+ "agent": "v2",
+ "scenario": "refund_damaged_item",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:53+00:00",
+ "calls": [
+  {
+   "request_hash": "02ec839b78668647",
+   "took_s": 0.746,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 81,
+       "prompt_tokens": 1168,
+       "total_tokens": 1249,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 9,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 144
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "19209883-052e-4b71-9806-82934af35dbd",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-3e8b-77b9-a8a8-b5e9db3e1590-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "asha@example.com"
+       },
+       "id": "call_00_8heE7rlZcabT5LlpJelx2407",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1042
+       },
+       "id": "call_01_rlIcDzwJvtVxC7NaVwjy4750",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1168,
+      "output_tokens": 81,
+      "total_tokens": 1249,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 9
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "7151484e4d3e4c94",
+   "took_s": 1.238,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order belongs to customer 1 = Asha. Delivered 2026-03-10, today 2026-03-15 \u2014 within 30 days. Blender $49.99, refunded 0. Refund $49.99 for the blender."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 134,
+       "prompt_tokens": 1442,
+       "total_tokens": 1576,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 56,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 290
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "dd67c29c-0cb0-4324-8747-d1801c439c39",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-419c-71c4-88a3-91205fd5daf4-0",
+     "tool_calls": [
+      {
+       "name": "issue_refund",
+       "args": {
+        "order_id": 1042,
+        "amount": 49.99,
+        "reason": "Blender arrived broken"
+       },
+       "id": "call_00_9CMdKiJhPtMFkQjBXS0f7649",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1442,
+      "output_tokens": 134,
+      "total_tokens": 1576,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 56
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "38467180bc7989c1",
+   "took_s": 0.928,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Sorry to hear the blender arrived broken, Asha! I've refunded $49.99 for it \u2014 that should show up on your original payment method within a few business days. \ud83d\ude42\n\nAnything else I can help with?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 46,
+       "prompt_tokens": 1611,
+       "total_tokens": 1657,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1408,
+       "prompt_cache_miss_tokens": 203
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "068d723e-db86-4bad-bb5f-bba14a9f27d2",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-4691-70f8-9e5a-e7980604aa2c-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1611,
+      "output_tokens": 46,
+      "total_tokens": 1657,
+      "input_token_details": {
+       "cache_read": 1408
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

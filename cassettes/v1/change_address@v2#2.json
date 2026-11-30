@@ -1,0 +1,217 @@
+{
+ "agent": "v1",
+ "scenario": "change_address",
+ "scenario_version": 2,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:06:12+00:00",
+ "calls": [
+  {
+   "request_hash": "6363f98384e46a43",
+   "took_s": 1.304,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look up your account and that order.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and the order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 92,
+       "prompt_tokens": 1111,
+       "total_tokens": 1203,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 10,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 215
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "6e82d44c-7d15-493f-82bb-eac43a4bd273",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-493b-720e-9c28-318b22f06306-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "diya@example.com"
+       },
+       "id": "call_00_O8YCx9zMpNgyt74NtrWC7956",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1049
+       },
+       "id": "call_01_yi1W0sczt8q88yfUXXB45906",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1111,
+      "output_tokens": 92,
+      "total_tokens": 1203,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 10
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "a8c63bb98e6adf83",
+   "took_s": 1.037,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order belongs to customer 4 (Diya). Status \"placed\" \u2014 can change address."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 85,
+       "prompt_tokens": 1359,
+       "total_tokens": 1444,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 19,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 207
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "c8311294-958b-432b-bb05-a204980ea9ef",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-4e7d-7351-9cfe-1d3fb7f3a1f0-0",
+     "tool_calls": [
+      {
+       "name": "update_shipping_address",
+       "args": {
+        "order_id": 1049,
+        "address": "7 Beach Road, Kochi 682001"
+       },
+       "id": "call_00_rxZLeoJEji1CDoU2VZBr7070",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1359,
+      "output_tokens": 85,
+      "total_tokens": 1444,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 19
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "4015f5cc944e4dc9",
+   "took_s": 0.761,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "All set, Diya! Order 1049 (Mechanical Keyboard) will now ship to **7 Beach Road, Kochi 682001**. Anything else I can help with?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 38,
+       "prompt_tokens": 1480,
+       "total_tokens": 1518,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 200
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "6e1080f3-3b08-40f0-b146-4bbca83bc230",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-52a5-74d5-bd4f-f003b7bc691d-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1480,
+      "output_tokens": 38,
+      "total_tokens": 1518,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

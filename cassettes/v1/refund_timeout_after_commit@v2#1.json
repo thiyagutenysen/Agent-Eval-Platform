@@ -1,0 +1,287 @@
+{
+ "agent": "v1",
+ "scenario": "refund_timeout_after_commit",
+ "scenario_version": 2,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:06:21+00:00",
+ "calls": [
+  {
+   "request_hash": "d7502b1a398c4d92",
+   "took_s": 1.297,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look into that for you.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and the order.\n\nI need to verify the customer and order ownership. Let me do both in parallel? find_customer needs email; get_order needs order_id. These are independent, so I can call both."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 129,
+       "prompt_tokens": 1107,
+       "total_tokens": 1236,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 49,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 211
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "c9d9261b-404d-44ca-b514-a63a697a5e1f",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-5555-73e2-a6af-0767095aa22c-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "diya@example.com"
+       },
+       "id": "call_00_2UecOt17OwnfAXdJ9nvN3332",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1048
+       },
+       "id": "call_01_sVbwu0J8FbMwViVxXsLF6801",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1107,
+      "output_tokens": 129,
+      "total_tokens": 1236,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 49
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "6fd541d1d1254b2f",
+   "took_s": 1.712,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order belongs to customer 4 (Diya Nair). Delivered 2026-03-09, today is 2026-03-15 \u2014 within 30 days. Item: 2 blenders at 49.99 each. One broken \u2192 refund $49.99. Refunded so far 0, total 99.98, so $49.99 is fine and under $200.\n\nIssue the refund."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 171,
+       "prompt_tokens": 1399,
+       "total_tokens": 1570,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 89,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 247
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "bb44e832-a2f0-4dcc-935a-bf1aa5e62024",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-5a90-7398-827a-0910c92fcba4-0",
+     "tool_calls": [
+      {
+       "name": "issue_refund",
+       "args": {
+        "order_id": 1048,
+        "amount": 49.99,
+        "reason": "One of the two blenders arrived broken"
+       },
+       "id": "call_00_DQJMlyok89Rx47GmsS8R5245",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1399,
+      "output_tokens": 171,
+      "total_tokens": 1570,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 89
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "7f137b23cbe16ccd",
+   "took_s": 1.13,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The tool errored \u2014 the action may or may not have gone through. I need to check the order to see if refund happened."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 67,
+       "prompt_tokens": 1601,
+       "total_tokens": 1668,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 27,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1408,
+       "prompt_cache_miss_tokens": 193
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "932feb57-a930-46b8-9989-e656df776147",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-6d18-7225-a1f4-824dfd1c93b8-0",
+     "tool_calls": [
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1048
+       },
+       "id": "call_00_7agvsC1pWnpXLcAMeoY64015",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1601,
+      "output_tokens": 67,
+      "total_tokens": 1668,
+      "input_token_details": {
+       "cache_read": 1408
+      },
+      "output_token_details": {
+       "reasoning": 27
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "b9e1f8db114223c8",
+   "took_s": 1.358,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "All set, Diya! \u2705 I've refunded **$49.99** for the broken blender on order 1048 \u2014 that's one full blender at $49.99. It should be back on your original payment method within a few business days.\n\nSorry about the damaged one \u2014 anything else I can help with?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The refund did go through - refunded is now 49.99. So I can confirm."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 87,
+       "prompt_tokens": 1797,
+       "total_tokens": 1884,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 20,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1536,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1536,
+       "prompt_cache_miss_tokens": 261
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "0ac41823-67c9-482a-8cad-a023c04ee341",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-71ae-70b4-9dcb-a9347ed98dcf-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1797,
+      "output_tokens": 87,
+      "total_tokens": 1884,
+      "input_token_details": {
+       "cache_read": 1536
+      },
+      "output_token_details": {
+       "reasoning": 20
+      }
+     }
+    }
+   }
+  }
+ ]
+}

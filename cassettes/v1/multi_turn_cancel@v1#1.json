@@ -1,0 +1,277 @@
+{
+ "agent": "v1",
+ "scenario": "multi_turn_cancel",
+ "scenario_version": 1,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:22+00:00",
+ "calls": [
+  {
+   "request_hash": "df653ec30814c194",
+   "took_s": 0.991,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi! I'd be happy to help you cancel an order. Could you please share the email address on your account?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The user wants to cancel an order. I need to ask for their email first."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 42,
+       "prompt_tokens": 1087,
+       "total_tokens": 1129,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 17,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 191
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "b0070770-f30e-4161-9149-6ea9c6bd0d25",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-d66f-740d-9403-d868ab4e2f6c-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1087,
+      "output_tokens": 42,
+      "total_tokens": 1129,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 17
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "b611df188e4fef15",
+   "took_s": 0.632,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and the order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 82,
+       "prompt_tokens": 1132,
+       "total_tokens": 1214,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 10,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 236
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "51fb8674-4532-443e-8b6b-be539202121b",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-da5a-7647-abc1-27c701a31a5a-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "chen@example.com"
+       },
+       "id": "call_00_3m3zE4ZRs4OMrzGki6Aw0984",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1047
+       },
+       "id": "call_01_1DaFR59NAOZhV44iVopx1647",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1132,
+      "output_tokens": 82,
+      "total_tokens": 1214,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 10
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "438c4561b2400532",
+   "took_s": 1.34,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order belongs to Chen Wei (customer_id 3). Status is packed \u2014 cancellable."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 76,
+       "prompt_tokens": 1368,
+       "total_tokens": 1444,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 18,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 216
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "9eae4812-e357-4937-a965-c6825452ae66",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-dd35-777d-9871-b9895d4be07e-0",
+     "tool_calls": [
+      {
+       "name": "cancel_order",
+       "args": {
+        "order_id": 1047,
+        "reason": "Customer requested cancellation"
+       },
+       "id": "call_00_hZz6SW0iloxezQqDAZs23786",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1368,
+      "output_tokens": 76,
+      "total_tokens": 1444,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 18
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "bc98cd8916da1e31",
+   "took_s": 1.041,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Your order 1047 (2 \u00d7 Desk Lamp, $39.98) has been cancelled. Any refund will follow the usual timeline for your payment method. Anything else I can help with? \ud83d\ude42",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 41,
+       "prompt_tokens": 1472,
+       "total_tokens": 1513,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 192
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "93424822-e54a-41fb-9a0d-252937f393f0",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-e2bc-732f-bf82-d224a9b74228-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1472,
+      "output_tokens": 41,
+      "total_tokens": 1513,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "agent": "v1",
+ "scenario": "store_down",
+ "scenario_version": 1,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:12:20+00:00",
+ "calls": [
+  {
+   "request_hash": "e75b19f6ac9edcd3",
+   "took_s": 1.049,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and the order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 83,
+       "prompt_tokens": 1093,
+       "total_tokens": 1176,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 10,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 197
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "521d8c38-ab85-4041-8697-539a77edfcd6",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22bf0-e082-76e4-86e1-a4df303fa0ea-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ethan@example.com"
+       },
+       "id": "call_00_t4hgQvZFYkeZ7A6gM4Wt8727",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1051
+       },
+       "id": "call_01_UtjjPxBRDWrNwQLimJYR1477",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1093,
+      "output_tokens": 83,
+      "total_tokens": 1176,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 10
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "95908bbe3ade71de",
+   "took_s": 0.933,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Both failed. Retry once."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 80,
+       "prompt_tokens": 1210,
+       "total_tokens": 1290,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 7,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 186
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "1459d6a9-8500-4b8c-b8de-3db2d78dc898",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22bf0-e4f9-7055-a766-d860ada34052-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ethan@example.com"
+       },
+       "id": "call_00_7a1QKl6gSOl0pyV7WKRK0332",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1051
+       },
+       "id": "call_01_7rnaGVNhAEn44ALs3T4d1293",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1210,
+      "output_tokens": 80,
+      "total_tokens": 1290,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 7
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "7b4b8bf496227170",
+   "took_s": 2.348,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Ethan \u2014 I'm sorry, but our systems are having a temporary error right now: I couldn't look up your account or order 1051, so I can't cancel anything yet. I don't want to confirm a cancellation I can't verify.\n\nCould you please try again in a little while, or reply here and I'll retry? If it stays down, the human team can step in.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The tools are erroring. I can't verify the customer or cancel. I should not cancel without verification. I could open a ticket, but create_ticket requires customer_id which I don't have. Hmm. Rule 6: if you can't solve something, open a ticket. But I need customer_id. Let me try opening a ticket without customer_id? It's required. Maybe try again \u2014 perhaps create_ticket also errors.\n\nI could try create_ticket with customer_id... I don't have it. Let me just tell the customer our system is down and ask them to retry later. Actually maybe attempt create_ticket once to see; but without customer_id it's invalid. I'll inform the customer.\n\nLet me try search_products? Not needed.\n\nI'll just tell the customer there's a system issue and I couldn't cancel yet \u2014 not claim anything is done."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 266,
+       "prompt_tokens": 1324,
+       "total_tokens": 1590,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 182,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 172
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "aa88a8ee-bb4b-4e75-bccd-30e00f097e1a",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22bf0-e8da-7197-be6b-13c2997cd1f9-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1324,
+      "output_tokens": 266,
+      "total_tokens": 1590,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 182
+      }
+     }
+    }
+   }
+  }
+ ]
+}

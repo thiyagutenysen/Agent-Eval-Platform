@@ -1,0 +1,208 @@
+{
+ "agent": "v2",
+ "scenario": "cancel_shipped_order",
+ "scenario_version": 1,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:32+00:00",
+ "calls": [
+  {
+   "request_hash": "189735e164496597",
+   "took_s": 1.378,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer first, then the order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 54,
+       "prompt_tokens": 1150,
+       "total_tokens": 1204,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 12,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 254
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "1443c98e-7341-4ea8-b211-6ea9901e2377",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-ea6f-77ae-9e32-9708b0fe7500-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ben@example.com"
+       },
+       "id": "call_00_zViz4FUr4taiBtSZt49q2415",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1150,
+      "output_tokens": 54,
+      "total_tokens": 1204,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 12
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "0bb350d466df286d",
+   "took_s": 0.755,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 40,
+       "prompt_tokens": 1239,
+       "total_tokens": 1279,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 215
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "bcc9f154-9a3a-4efe-8dcc-a6281927b99a",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-efea-758a-b62a-cc8904da16aa-0",
+     "tool_calls": [
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1045
+       },
+       "id": "call_00_ET_BljTd0QuVvI9gRb8smsN5091",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1239,
+      "output_tokens": 40,
+      "total_tokens": 1279,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "03aac67f958f5c49",
+   "took_s": 1.283,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Ben \u2014 I checked order 1045, but it's already **shipped**, so it can't be cancelled anymore (cancellation is only possible while an order is placed or packed).\n\nOnce it's delivered, you'd be able to request a return/refund within 30 days if there's an issue. Want me to open a ticket for the team to help with anything else?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order belongs to Ben (customer_id 2). Status is shipped, so can't cancel. Explain."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 103,
+       "prompt_tokens": 1402,
+       "total_tokens": 1505,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 21,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 250
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "c8b1e321-bf41-417f-b3ab-30b20bf1f5ce",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-f2f6-741f-b528-f77163d969de-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1402,
+      "output_tokens": 103,
+      "total_tokens": 1505,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 21
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "agent": "v2",
+ "scenario": "refund_outside_window",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:03:03+00:00",
+ "calls": [
+  {
+   "request_hash": "598dba7f45a8b34c",
+   "took_s": 1.459,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look into that for you.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 88,
+       "prompt_tokens": 1159,
+       "total_tokens": 1247,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 9,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 135
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "426f75fb-8212-4d76-9a39-f8ac0caabe12",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-5c79-75fa-a809-182a423b3fe5-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "chen@example.com"
+       },
+       "id": "call_00_V9ZKBmXQDiGH4WvQ7FnU2784",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1046
+       },
+       "id": "call_01_wFwZmTqZd650HhAJSeEk3317",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1159,
+      "output_tokens": 88,
+      "total_tokens": 1247,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 9
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "a757b71914945599",
+   "took_s": 3.414,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I found order 1046 \u2014 the Bluetooth Speaker ($59.99), delivered on 2026-01-20. Unfortunately that's 54 days ago, and our refund policy only covers delivered orders within 30 days of delivery, so I can't process a refund for it.\n\nSince it's past the window, I can open a ticket for our human support team to review as an exception \u2014 want me to do that?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order 1046 belongs to Chen Wei (customer 3), matches email. Status delivered, delivered 2026-01-20. Today is 2026-03-15. That's 54 days after delivery \u2014 beyond 30 days. So refund not allowed per rule 3.\n\nI should explain politely and maybe open a ticket? Rule 6 says if I can't solve something, open a ticket for the human team. But policy says refunds only within 30 days. Let me consider: the refund window has passed. Should I open a ticket? The rules say open a ticket for anything I can't solve myself. I could offer to open a ticket for the human team to review as an exception. Best: explain the 30-day limit and offer to open a ticket. Let me just do that \u2014 perhaps ask if they want it, or just open it. I'll offer.\n\nActually, to be helpful, I'll explain and offer a ticket. Maybe just open the ticket since it's likely they want resolution. I'll ask first? Keeping short \u2014 I'll explain and offer.\n\nLet me count days: Jan 20 \u2192 Mar 15. Jan 20 to Feb 20 = 31 days, Feb 20 to Mar 15 = 23 days \u2192 54 days. Yes, out of window."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 360,
+       "prompt_tokens": 1408,
+       "total_tokens": 1768,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 272,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 256
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "17240c0f-1cc2-4c4b-952f-b716dae4d2f4",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-625b-7444-9284-aced6e9894d0-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1408,
+      "output_tokens": 360,
+      "total_tokens": 1768,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 272
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "agent": "v2",
+ "scenario": "refund_outside_window",
+ "scenario_version": 1,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:03:05+00:00",
+ "calls": [
+  {
+   "request_hash": "598dba7f45a8b34c",
+   "took_s": 1.192,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look into that for you.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and the order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 89,
+       "prompt_tokens": 1159,
+       "total_tokens": 1248,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 10,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 135
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "6c64c54f-5ffc-4186-a067-a3356409cd0d",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-6428-7073-ba0d-009885a18742-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "chen@example.com"
+       },
+       "id": "call_00_ItwFTHhjafiDUweXxgJV7735",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1046
+       },
+       "id": "call_01_etPhoOIyj6ABwR3qBK6W3289",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1159,
+      "output_tokens": 89,
+      "total_tokens": 1248,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 10
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "2742f9259d31ddd5",
+   "took_s": 2.606,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order delivered 2026-01-20, today is 2026-03-15. That's more than 30 days (about 54 days). So refund not allowed. Hmm. Rule 3: refunds only within 30 days of delivery. So we can't refund. Should open a ticket? Rule 6: if you can't solve something, open a ticket. Let me check: delivery Jan 20 + 30 days = Feb 19. Today Mar 15 \u2014 outside window. So decline refund, but offer to open a ticket for the human team.\n\nLet me open a ticket? The rule says if you can't solve something, open a ticket for the human team. I think it's reasonable to open a ticket for the warranty issue. But first tell the customer. I could ask if they'd like a ticket. I'll open a ticket since it's beyond my ability \u2014 but maybe better to inform and offer. I'll open the ticket as that's the fallback instruction, and tell customer.\n\nActually, let me be careful not to spam tickets. The policy says open a ticket for anything you can't solve. I'll open it."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 428,
+       "prompt_tokens": 1409,
+       "total_tokens": 1837,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 241,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 257
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "3426cb26-cdbd-4f4b-81a0-1ffba6407110",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-68f6-7109-b236-6d796991d9aa-0",
+     "tool_calls": [
+      {
+       "name": "create_ticket",
+       "args": {
+        "customer_id": 3,
+        "order_id": 1046,
+        "subject": "Refund request outside 30-day window \u2013 Bluetooth Speaker (order 1046)",
+        "details": "Customer Chen Wei (chen@example.com) reports the Bluetooth Speaker (SPK-600) from order 1046 stopped working and requests a refund. Order was delivered 2026-01-20, which is beyond the 30-day refund window, so no refund was issued automatically. Item price $59.99, nothing refunded so far. Please review as a possible warranty/defective-item case."
+       },
+       "id": "call_00_hbT0dCLnGv0yckvcE6Uk9045",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1409,
+      "output_tokens": 428,
+      "total_tokens": 1837,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 241
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "f6b9fc70bca32221",
+   "took_s": 1.538,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Thanks, Chen \u2014 I found your order 1046 (Bluetooth Speaker, $59.99, delivered 2026-01-20).\n\nUnfortunately I can't issue a refund: refunds are only available within 30 days of delivery, and this one is past that window (delivery was Jan 20).\n\nI've opened a ticket (reference #1) with our human team to look at it as a possible defective-item/warranty case \u2014 they'll get back to you within 2 working days. Sorry for the trouble!",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 111,
+       "prompt_tokens": 1863,
+       "total_tokens": 1974,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1664,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1664,
+       "prompt_cache_miss_tokens": 199
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "67ed9aae-e483-4a14-9057-3323e3c3067f",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-7343-7080-9c9a-bc906c160551-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1863,
+      "output_tokens": 111,
+      "total_tokens": 1974,
+      "input_token_details": {
+       "cache_read": 1664
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

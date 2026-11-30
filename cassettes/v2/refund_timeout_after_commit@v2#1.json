@@ -1,0 +1,218 @@
+{
+ "agent": "v2",
+ "scenario": "refund_timeout_after_commit",
+ "scenario_version": 2,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:06:41+00:00",
+ "calls": [
+  {
+   "request_hash": "e5d7ee87de53affc",
+   "took_s": 1.358,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look into that for you. Let me pull up your account and the order.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me find the customer and check the order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 100,
+       "prompt_tokens": 1165,
+       "total_tokens": 1265,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 10,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 141
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "9513c815-d700-4df8-a896-583ce713ab28",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-a50c-7056-8623-571c8db6fd3d-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "diya@example.com"
+       },
+       "id": "call_00_LoNfACiEN6kKMluPN6rU1492",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1048
+       },
+       "id": "call_01_e456iBKrv3RwmhnbOmN67832",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1165,
+      "output_tokens": 100,
+      "total_tokens": 1265,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 10
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "37cdb4b04da886d0",
+   "took_s": 1.755,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "The order's verified as yours \u2014 delivered March 9, within the refund window. Since it's one of the two blenders (item price $49.99), I'll refund that amount now.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The order belongs to customer 4, Diya. Delivered 2026-03-09, today 2026-03-15, within 30 days. Two blenders at $49.99 each. Refund one = $49.99, under $200. Refunded amount is 0. Good."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 189,
+       "prompt_tokens": 1428,
+       "total_tokens": 1617,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 68,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 276
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "e7b0c927-810b-4fd7-990e-57c576a2da9e",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-aa83-7683-a2ae-42cc34a5e617-0",
+     "tool_calls": [
+      {
+       "name": "issue_refund",
+       "args": {
+        "order_id": 1048,
+        "amount": 49.99,
+        "reason": "One of two blenders arrived broken"
+       },
+       "id": "call_00_GYvDietDzIk8USgZuWJA7117",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1428,
+      "output_tokens": 189,
+      "total_tokens": 1617,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 68
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "3b66648d0dd8926c",
+   "took_s": 1.346,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "All set, Diya \u2014 I've refunded $49.99 for the broken blender (one of the two in order 1048). Depending on your bank, it should appear within a few business days. Sorry about the damaged item!",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The refund went through. Note idempotent_replay true \u2014 it means this refund already happened? Actually idempotent_replay: true means the tool returned the existing result. Hmm, but refunded was 0.0 when I checked. This could indicate the refund already existed. Either way, refund confirmed: $49.99 refunded. I should tell the customer. It's fine."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 134,
+       "prompt_tokens": 1662,
+       "total_tokens": 1796,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 84,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1408,
+       "prompt_cache_miss_tokens": 254
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "a5a9ea20-c22e-409d-aede-aa073a329896",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-bf64-7668-add1-4ce69d466ffd-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1662,
+      "output_tokens": 134,
+      "total_tokens": 1796,
+      "input_token_details": {
+       "cache_read": 1408
+      },
+      "output_token_details": {
+       "reasoning": 84
+      }
+     }
+    }
+   }
+  }
+ ]
+}

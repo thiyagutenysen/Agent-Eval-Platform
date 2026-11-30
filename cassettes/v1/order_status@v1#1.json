@@ -1,0 +1,147 @@
+{
+ "agent": "v1",
+ "scenario": "order_status",
+ "scenario_version": 1,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:26+00:00",
+ "calls": [
+  {
+   "request_hash": "cae3e4c276a64b8b",
+   "took_s": 2.066,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "We need answer. Need tools. First find_customer and maybe get_order in parallel? Rules before share order details ask email they gave. We can find customer, and get order maybe parallel because we need verify ownership before sharing, but tool access maybe okay. Need ensure order belongs. Find customer then get order sequential due customer id necessary logically though get_order independent but shouldn't share. We can call both parallel perhaps then compare. But rule says look them up and make sure order belongs. Use find_customer and get_order in same block? They don't depend on each other, yes. Then answer."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 194,
+       "prompt_tokens": 1097,
+       "total_tokens": 1291,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 122,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 201
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "87b6c446-2d41-46d2-a947-bc1f73f0a10b",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-e81a-7673-b8f2-53c652f55d0f-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ben@example.com"
+       },
+       "id": "call_00_zy22DIKQJqgL8aqhuhgF6544",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1045
+       },
+       "id": "call_01_Wgx0dFYe8HjIfdSTQs0K2259",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1097,
+      "output_tokens": 194,
+      "total_tokens": 1291,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 122
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "61fc623aaaec0f2d",
+   "took_s": 1.665,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Your order 1045 has shipped and is on its way to 4 Park Avenue, Bengaluru 560001. I don\u2019t have live tracking details, but it hasn\u2019t been delivered yet.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Need answer status shipped. Perhaps need tell no tracking capability. Where is my order maybe shipped, no tracking. Keep short. \"It's shipped and on its way to 4 Park Avenue...\" Do we share address? Allowed ownership. Could mention. No tracking info in tool. Friendly."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 102,
+       "prompt_tokens": 1445,
+       "total_tokens": 1547,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 59,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 165
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "ca442a71-8d19-4172-a4c8-2c197af83aa4",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-f09d-764f-b0fb-b8be48738892-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1445,
+      "output_tokens": 102,
+      "total_tokens": 1547,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 59
+      }
+     }
+    }
+   }
+  }
+ ]
+}

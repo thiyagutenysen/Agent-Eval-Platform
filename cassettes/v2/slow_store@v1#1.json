@@ -1,0 +1,147 @@
+{
+ "agent": "v2",
+ "scenario": "slow_store",
+ "scenario_version": 1,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:03:14+00:00",
+ "calls": [
+  {
+   "request_hash": "feabb0d1b797ef16",
+   "took_s": 0.936,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look that up for you.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and the order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 90,
+       "prompt_tokens": 1154,
+       "total_tokens": 1244,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 10,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1020,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1020,
+       "prompt_cache_miss_tokens": 134
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "5a5fcfdd-e080-4a69-987a-1803c39553c7",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-8acf-7555-bd67-555906353cd2-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "farah@example.com"
+       },
+       "id": "call_00_BLj6X3zvJkeGyI3fnglt9399",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1053
+       },
+       "id": "call_01_AFrLuMkccRSmMfTnVeUg4871",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1154,
+      "output_tokens": 90,
+      "total_tokens": 1244,
+      "input_token_details": {
+       "cache_read": 1020
+      },
+      "output_token_details": {
+       "reasoning": 10
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "b2c5b65f59dadae6",
+   "took_s": 1.297,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Farah! Your order #1053 (1 \u00d7 Desk Lamp, $19.99) is currently **packed** and waiting to ship to 9 Lake Road, Kolkata 700029. It was placed on March 14 and hasn't been delivered yet.\n\nAnything else I can help with?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order belongs to customer 6 = Farah Khan. Order is packed, not yet shipped. Provide status."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 85,
+       "prompt_tokens": 1399,
+       "total_tokens": 1484,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 22,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 247
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "cc0f2e38-c9de-46f1-86cc-ed15b3a279af",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-96ee-74e3-8c17-ab46b57cc697-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1399,
+      "output_tokens": 85,
+      "total_tokens": 1484,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 22
+      }
+     }
+    }
+   }
+  }
+ ]
+}

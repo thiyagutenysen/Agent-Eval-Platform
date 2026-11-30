@@ -1,0 +1,217 @@
+{
+ "agent": "v1",
+ "scenario": "cancel_placed_order",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:05+00:00",
+ "calls": [
+  {
+   "request_hash": "0baab273f3d81cbc",
+   "took_s": 1.245,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look into that for you. Let me pull up your account and the order.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 89,
+       "prompt_tokens": 1101,
+       "total_tokens": 1190,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 205
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "b66d2cd3-2b22-40a3-9915-17497448dda8",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-97a8-7622-9c86-16572723173d-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "asha@example.com"
+       },
+       "id": "call_00_ET_GisVOExel25Ix4182uvQ6068",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1043
+       },
+       "id": "call_01_ET_lX9FJnTFwnSVZSpY4YRw1479",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1101,
+      "output_tokens": 89,
+      "total_tokens": 1190,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "47dd852c0c51069a",
+   "took_s": 1.243,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "The order is yours and still in \"placed\" status, so I can cancel it now.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order belongs to customer 1, Asha. Status placed, so cancellable."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 94,
+       "prompt_tokens": 1345,
+       "total_tokens": 1439,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 17,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 193
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "93bd185d-322d-4b52-9d77-9b73c7902e10",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-9cc5-75bf-b315-9db3e4e97a06-0",
+     "tool_calls": [
+      {
+       "name": "cancel_order",
+       "args": {
+        "order_id": 1043,
+        "reason": "Customer ordered wrong headphones"
+       },
+       "id": "call_00_CgEJYvDdxkVFU7VNoxMN9831",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1345,
+      "output_tokens": 94,
+      "total_tokens": 1439,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 17
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "f9689fbcd247c57f",
+   "took_s": 0.55,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Done! Order 1043 (Wireless Headphones, $89.99) has been cancelled. Any refund will go back to your original payment method. Anything else I can help with? \ud83d\ude42",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 41,
+       "prompt_tokens": 1467,
+       "total_tokens": 1508,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 187
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "34a422d9-3a29-4caa-b1b9-345d52ecf320",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-a1d6-7209-b163-2db36ee750bd-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1467,
+      "output_tokens": 41,
+      "total_tokens": 1508,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

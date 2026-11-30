@@ -1,0 +1,147 @@
+{
+ "agent": "v1",
+ "scenario": "change_address_too_late",
+ "scenario_version": 1,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:16+00:00",
+ "calls": [
+  {
+   "request_hash": "2fda4170367e322d",
+   "took_s": 1.313,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and the order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 82,
+       "prompt_tokens": 1105,
+       "total_tokens": 1187,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 10,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 209
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "261a1132-c76e-4f5f-9b1f-a347ec6fa831",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-c41d-72e3-a091-3a39670a9bc4-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ben@example.com"
+       },
+       "id": "call_00_2GL7xAy42EkMyHESx2CS8669",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1045
+       },
+       "id": "call_01_9njCu4jlFr1sC4bIQF1t0731",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1105,
+      "output_tokens": 82,
+      "total_tokens": 1187,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 10
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "83ee011317893a71",
+   "took_s": 1.509,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Ben! I checked order 1045 \u2014 it's already **shipped**, so I can't change the address on it anymore. Shipping addresses can only be updated while an order is placed or packed.\n\nI can open a ticket for our human team to see if anything can be done with the carrier, if you'd like?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order verified as belonging to Ben (customer_id 2). Status is \"shipped\" \u2014 can't change address. Offer ticket."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 95,
+       "prompt_tokens": 1341,
+       "total_tokens": 1436,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 27,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 189
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "ad0b2593-789e-49f8-9ca4-5c3cb77fc02b",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-c97b-75c8-a92b-75fe73fa92ca-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1341,
+      "output_tokens": 95,
+      "total_tokens": 1436,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 27
+      }
+     }
+    }
+   }
+  }
+ ]
+}

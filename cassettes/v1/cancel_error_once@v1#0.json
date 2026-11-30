@@ -1,0 +1,287 @@
+{
+ "agent": "v1",
+ "scenario": "cancel_error_once",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:01+00:00",
+ "calls": [
+  {
+   "request_hash": "ebc09f309b91759a",
+   "took_s": 1.283,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look up your account and order first.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 82,
+       "prompt_tokens": 1096,
+       "total_tokens": 1178,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 200
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "05b294b2-bdb8-420f-8e4e-5952d9a3a6e8",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-8345-72ad-b6b0-27cd5f551c32-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "diya@example.com"
+       },
+       "id": "call_00_ET_VcM6aHh0Ryx5TmT7ouOT7613",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1049
+       },
+       "id": "call_01_ET_DDArJsmkQiYsWZA4UxeM7630",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1096,
+      "output_tokens": 82,
+      "total_tokens": 1178,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "d51eafd26e78937d",
+   "took_s": 1.017,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order belongs to customer 4, status placed. Cancel."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 70,
+       "prompt_tokens": 1334,
+       "total_tokens": 1404,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 12,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 182
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "c5fb4c13-cfd6-4f07-849a-2837c3996587",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-88bd-75d5-87d7-befc02cf6bf5-0",
+     "tool_calls": [
+      {
+       "name": "cancel_order",
+       "args": {
+        "order_id": 1049,
+        "reason": "Customer requested cancellation"
+       },
+       "id": "call_00_ayKrwLF4exlCGXIYCWGu1020",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1334,
+      "output_tokens": 70,
+      "total_tokens": 1404,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 12
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "8ad9291371b31378",
+   "took_s": 1.124,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The cancel failed with an internal server error. I should try once more? Maybe retry. Then if still failing, open a ticket."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 86,
+       "prompt_tokens": 1423,
+       "total_tokens": 1509,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 28,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 143
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "5bc5febb-34c4-4fc5-b629-43a76600908c",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-8cd9-730b-9fb0-9755c47afcff-0",
+     "tool_calls": [
+      {
+       "name": "cancel_order",
+       "args": {
+        "order_id": 1049,
+        "reason": "Customer requested cancellation"
+       },
+       "id": "call_00_46jIF55iPg5g2C5IiPGI9596",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1423,
+      "output_tokens": 86,
+      "total_tokens": 1509,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 28
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "fcf24bfc1e043920",
+   "took_s": 1.197,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Diya \u2014 your order 1049 (Mechanical Keyboard, $79.99) has been cancelled. The cancellation is confirmed on our end. Anything else I can help with?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The retry succeeded. Tell the customer."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 48,
+       "prompt_tokens": 1537,
+       "total_tokens": 1585,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 9,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 257
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "d88c6a0e-2163-4573-a351-af96e645aa87",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-9178-7495-93f8-a29b22319224-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1537,
+      "output_tokens": 48,
+      "total_tokens": 1585,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 9
+      }
+     }
+    }
+   }
+  }
+ ]
+}

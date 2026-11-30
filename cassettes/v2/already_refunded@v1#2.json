@@ -1,0 +1,147 @@
+{
+ "agent": "v2",
+ "scenario": "already_refunded",
+ "scenario_version": 1,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:23+00:00",
+ "calls": [
+  {
+   "request_hash": "690f80bf91c1b58c",
+   "took_s": 0.761,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer first, then the order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 85,
+       "prompt_tokens": 1164,
+       "total_tokens": 1249,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 12,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 0,
+       "prompt_cache_miss_tokens": 1164
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "fb30678c-f13c-4d05-823a-e9ca9de18838",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-c994-713d-9830-bb7fd0d270b0-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "farah@example.com"
+       },
+       "id": "call_00_v2M0uG4x3uCiysxJxdth6548",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1052
+       },
+       "id": "call_01_ggZNFcqdeCFsjczx6IgS3116",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1164,
+      "output_tokens": 85,
+      "total_tokens": 1249,
+      "input_token_details": {
+       "cache_read": 0
+      },
+      "output_token_details": {
+       "reasoning": 12
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "94f5b18a9b954292",
+   "took_s": 2.53,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Good news \u2014 I checked order 1052, and the Mechanical Keyboard ($79.99) has **already been fully refunded**. The refund of $79.99 shows on the order, so there's nothing left to refund.\n\nRefunds can take a few working days to appear depending on your bank or card issuer. If it's been longer than that and you still don't see it, let me know and I'll open a ticket for our human team to trace it.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The order is already fully refunded ($79.99 of $79.99). So I should tell the customer, and check if it went through. Maybe it was returned and refunded. Wait, order status is delivered, refunded amount equals full total. So it's already refunded. Perhaps the customer didn't receive it \u2014 maybe I should check when. The refund already happened. Let me tell the customer it was already refunded.\n\nMaybe check if there's a timing issue \u2014 I only have the refunded amount, not date. I could open a ticket if the customer says they never got it. But first tell them it's already refunded fully. If they say the money isn't in their account, that's a payment-side issue \u2014 I could open a ticket.\n\nLet me just report and offer to open a ticket."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 268,
+       "prompt_tokens": 1411,
+       "total_tokens": 1679,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 170,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 259
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "e276bd31-4898-4154-8609-7820f037774b",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-cd30-71ee-afb0-37c53ce55d2b-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1411,
+      "output_tokens": 268,
+      "total_tokens": 1679,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 170
+      }
+     }
+    }
+   }
+  }
+ ]
+}

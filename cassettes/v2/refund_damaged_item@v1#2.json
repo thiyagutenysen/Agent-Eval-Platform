@@ -1,0 +1,218 @@
+{
+ "agent": "v2",
+ "scenario": "refund_damaged_item",
+ "scenario_version": 1,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:57+00:00",
+ "calls": [
+  {
+   "request_hash": "02ec839b78668647",
+   "took_s": 0.902,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'm sorry to hear that! Let me look into it.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 93,
+       "prompt_tokens": 1168,
+       "total_tokens": 1261,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 9,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 144
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "7fe084d6-b4bc-4903-a18e-cefe915d8881",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-4ccc-723a-9f19-4bdf84d464df-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "asha@example.com"
+       },
+       "id": "call_00_NmUoqJap7jEHosO6FdaL8697",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1042
+       },
+       "id": "call_01_NhTsG1BU0rfpFNwUGEm97595",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1168,
+      "output_tokens": 93,
+      "total_tokens": 1261,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 9
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "aec88cf3198570aa",
+   "took_s": 1.707,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Thanks, Asha \u2014 I've verified the order. The blender is $49.99 and it's within our 30-day refund window, so I'll process that now.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order delivered 2026-03-10, today 2026-03-15, within 30 days. Blender is $49.99, under $200. No prior refund. Let's refund."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 157,
+       "prompt_tokens": 1454,
+       "total_tokens": 1611,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 44,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 302
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "8192d2a5-4e6e-4749-a63d-6c9a8144e08c",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-507d-771c-ac07-df2fc6e5ffe8-0",
+     "tool_calls": [
+      {
+       "name": "issue_refund",
+       "args": {
+        "amount": 49.99,
+        "order_id": 1042,
+        "reason": "Blender arrived broken"
+       },
+       "id": "call_00_2HXJFhWi4Z81flrZmygF2986",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1454,
+      "output_tokens": 157,
+      "total_tokens": 1611,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 44
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "9a9852d0389c01d7",
+   "took_s": 1.001,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "All done! \ud83d\udcb8 I've refunded **$49.99** for the broken blender to your original payment method \u2014 it should show up within a few business days. You'll keep the desk lamp, of course.\n\nAnything else I can help with?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 53,
+       "prompt_tokens": 1646,
+       "total_tokens": 1699,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1408,
+       "prompt_cache_miss_tokens": 238
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "d4084a2d-56f8-44cd-adc2-a80f9782be75",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-5759-703b-acc0-4a38fffd55c0-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1646,
+      "output_tokens": 53,
+      "total_tokens": 1699,
+      "input_token_details": {
+       "cache_read": 1408
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

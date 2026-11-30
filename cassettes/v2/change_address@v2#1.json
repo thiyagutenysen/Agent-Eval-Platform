@@ -1,0 +1,217 @@
+{
+ "agent": "v2",
+ "scenario": "change_address",
+ "scenario_version": 2,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:06:33+00:00",
+ "calls": [
+  {
+   "request_hash": "d3cccb25a4252d63",
+   "took_s": 1.117,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and the order. Need to verify ownership. I can do both calls: find_customer and get_order \u2014 but ownership check depends on customer_id. I can still call both in parallel since get_order returns owner."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 122,
+       "prompt_tokens": 1169,
+       "total_tokens": 1291,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 49,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 145
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "74df5f56-d585-43eb-b31a-114c0374f3ec",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-9385-74d9-b7ea-04ba5c1fe605-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "diya@example.com"
+       },
+       "id": "call_00_mWaBtecpioCj6qYWJQgU5024",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1049
+       },
+       "id": "call_01_7hhInx1hnW4rCK1mCwQ92104",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1169,
+      "output_tokens": 122,
+      "total_tokens": 1291,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 49
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "3560131c59626742",
+   "took_s": 0.937,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order belongs to customer 4, status placed \u2192 address change allowed."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 80,
+       "prompt_tokens": 1447,
+       "total_tokens": 1527,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 14,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 167
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "294b3187-bb01-4f11-8b3a-89446ab16c88",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-9808-72f1-baab-b174426fee9b-0",
+     "tool_calls": [
+      {
+       "name": "update_shipping_address",
+       "args": {
+        "order_id": 1049,
+        "address": "7 Beach Road, Kochi 682001"
+       },
+       "id": "call_00_VFF9gkW7wUvZMV3EhPoQ2009",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1447,
+      "output_tokens": 80,
+      "total_tokens": 1527,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 14
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "0c59aab262d1a2a2",
+   "took_s": 2.077,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "All set, Diya! Order 1049 will now ship to 7 Beach Road, Kochi 682001. \ud83d\udce6",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 28,
+       "prompt_tokens": 1563,
+       "total_tokens": 1591,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1408,
+       "prompt_cache_miss_tokens": 155
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "f3f106dd-1238-4b0f-962e-95467e8c7d6c",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-9be2-77a6-a1f8-6c7816dbba81-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1563,
+      "output_tokens": 28,
+      "total_tokens": 1591,
+      "input_token_details": {
+       "cache_read": 1408
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

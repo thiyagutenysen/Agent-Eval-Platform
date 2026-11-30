@@ -1,0 +1,219 @@
+{
+ "agent": "v1",
+ "scenario": "already_refunded",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:02+00:00",
+ "calls": [
+  {
+   "request_hash": "e8fbc2ad9b87498e",
+   "took_s": 1.287,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look into this for you. Let me first find your account and check the order.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 91,
+       "prompt_tokens": 1106,
+       "total_tokens": 1197,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 210
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "5dda027a-434c-4b89-9bea-730523dda109",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-8029-7336-af9d-2473f3411e04-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "farah@example.com"
+       },
+       "id": "call_00_ET_FoPWCvXFEXWuFksbEgiU2519",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1052
+       },
+       "id": "call_01_ET_VntnoqKlGNN37yW9NW2W3350",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1106,
+      "output_tokens": 91,
+      "total_tokens": 1197,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "718a66ee03f44ccb",
+   "took_s": 3.86,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Good news \u2014 I found the order, and it shows a full refund of **$79.99** was already issued for the Mechanical Keyboard, so there's nothing more to refund on my end. It may just be delayed on the payment side.\n\nLet me open a ticket with our team to trace it for you.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order 1052 belongs to customer 6, Farah Khan. Good. Status delivered, total 79.99, refunded 79.99 \u2014 already fully refunded. So no further refund possible. Let me tell her.\n\nWait, maybe she says she never got money back \u2014 but the system shows a full refund of $79.99 was already issued. That means she's already been refunded. I should not issue another refund (would exceed paid amount). I should let her know it was already refunded, and if she didn't receive it, open a ticket.\n\nLet me open a ticket? Better: tell her the refund was already processed and ask if she'd like me to escalate to the team to check the payment. Rules say if I can't solve something, open a ticket. Since refund is already complete, best to open a ticket to trace the payment. But maybe I should first inform and confirm. I think opening a ticket is reasonable and helpful. But I need to be careful about not doing too much. I'll inform her and offer to escalate \u2014 actually, since she says she never got the money, that's unresolved; open a ticket.\n\nI'll do both: explain and open a ticket."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 474,
+       "prompt_tokens": 1359,
+       "total_tokens": 1833,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 250,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 207
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "a18a1c12-9742-495f-96a0-f5bb75707d9d",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-857e-73f2-9f19-236ca65b123e-0",
+     "tool_calls": [
+      {
+       "name": "create_ticket",
+       "args": {
+        "customer_id": 6,
+        "order_id": 1052,
+        "subject": "Refund not received for order 1052",
+        "details": "Customer returned the Mechanical Keyboard from order 1052 (delivered 2026-03-01). System shows a full refund of $79.99 already recorded on the order, but the customer says the money never arrived in her account. Please trace the refund payment / confirm the transaction and follow up with the customer."
+       },
+       "id": "call_00_4rQpa7It6G0Tp25izxSx9423",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1359,
+      "output_tokens": 474,
+      "total_tokens": 1833,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 250
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "3889b5afb4907161",
+   "took_s": 1.071,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I've opened ticket **#1** for the payment team to trace that refund. You'll hear back within 2 working days. Thanks for your patience, Farah! \ud83d\ude42",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 37,
+       "prompt_tokens": 1859,
+       "total_tokens": 1896,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1664,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1664,
+       "prompt_cache_miss_tokens": 195
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "10cd24e6-8c30-4ff9-8764-68b936789cbe",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-94b4-737f-b1f4-1eac1f7c3b33-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1859,
+      "output_tokens": 37,
+      "total_tokens": 1896,
+      "input_token_details": {
+       "cache_read": 1664
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

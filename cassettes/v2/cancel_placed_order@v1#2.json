@@ -1,0 +1,278 @@
+{
+ "agent": "v2",
+ "scenario": "cancel_placed_order",
+ "scenario_version": 1,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:31+00:00",
+ "calls": [
+  {
+   "request_hash": "c7310405368996b4",
+   "took_s": 1.928,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "We need handle cancel request. Need ask email given, find customer, ensure order belongs. Use tools. First find customer and get order? Rule says before share/change ask email, look up, make sure order belongs. Could call find_customer and get_order in parallel? Need customer id to verify ownership. We can call both in parallel as independent? Get_order reveals order details before ownership verification. Tool result internal maybe okay, but rule says before share or change. Better find customer first then get order. Find customer email."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 149,
+       "prompt_tokens": 1159,
+       "total_tokens": 1308,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 107,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 135
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "84a7b9eb-5add-42a9-b9e4-c54cdebf316c",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-e3e0-75f7-9059-103b42badce1-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "asha@example.com"
+       },
+       "id": "call_00_2tRszrbdLUTaW41wCVbR5411",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1159,
+      "output_tokens": 149,
+      "total_tokens": 1308,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 107
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "b3e1b43636db40cd",
+   "took_s": 0.735,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Now get order 1043 verify owner/status."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 51,
+       "prompt_tokens": 1344,
+       "total_tokens": 1395,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 11,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 192
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "4e8f8333-0ba8-416a-973e-376e0197d5f9",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-eb81-701f-bc55-69bf12989b98-0",
+     "tool_calls": [
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1043
+       },
+       "id": "call_00_lfEH79I9DJW6UzitJyi63771",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1344,
+      "output_tokens": 51,
+      "total_tokens": 1395,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 11
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "4c8c5208a6b005eb",
+   "took_s": 1.026,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Belongs, placed, can cancel. Perform."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 69,
+       "prompt_tokens": 1518,
+       "total_tokens": 1587,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 10,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 238
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "f59774c7-6fe3-49e3-9d27-13531d5fa098",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-ee7b-76d4-bf87-5a67b2d94f84-0",
+     "tool_calls": [
+      {
+       "name": "cancel_order",
+       "args": {
+        "order_id": 1043,
+        "reason": "Customer ordered wrong headphones"
+       },
+       "id": "call_00_FEh9E9dw1D9ocrK1HAyE7230",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1518,
+      "output_tokens": 69,
+      "total_tokens": 1587,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 10
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "f7c2278e4a58df39",
+   "took_s": 0.961,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Order 1043 has been cancelled. You\u2019ll get a refund for $89.99 through the original payment method.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 26,
+       "prompt_tokens": 1615,
+       "total_tokens": 1641,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1408,
+       "prompt_cache_miss_tokens": 207
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "512b42e6-3af9-4908-bd6d-cb83e5dc246d",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-f29e-748a-83dd-c2f842d74c3b-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1615,
+      "output_tokens": 26,
+      "total_tokens": 1641,
+      "input_token_details": {
+       "cache_read": 1408
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

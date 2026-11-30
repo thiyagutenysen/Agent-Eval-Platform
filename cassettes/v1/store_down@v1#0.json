@@ -1,0 +1,293 @@
+{
+ "agent": "v1",
+ "scenario": "store_down",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:12:21+00:00",
+ "calls": [
+  {
+   "request_hash": "e75b19f6ac9edcd3",
+   "took_s": 1.419,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and the order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 83,
+       "prompt_tokens": 1093,
+       "total_tokens": 1176,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 10,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 197
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "b5cd1e9b-8a6f-4de9-9abe-80529b8d5740",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22bf0-df35-7531-a992-7fbc470a660e-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ethan@example.com"
+       },
+       "id": "call_00_YOGdKfnNmrs68B4xwUoH3104",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1051
+       },
+       "id": "call_01_7HNpI5hwZvBXXNqiSfCH3160",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1093,
+      "output_tokens": 83,
+      "total_tokens": 1176,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 10
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "2f94e5e58b50d296",
+   "took_s": 0.885,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Both failed. Retry once."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 80,
+       "prompt_tokens": 1210,
+       "total_tokens": 1290,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 7,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 186
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "db8b8b2e-86e0-4a6d-bd12-2ed93f5dd14c",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22bf0-e515-70fa-b3a5-4892614e78a7-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ethan@example.com"
+       },
+       "id": "call_00_Xi3joYKKI2S9F9bx1YOe3399",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1051
+       },
+       "id": "call_01_8aTb6Kxl2BkBwre5aP8P5845",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1210,
+      "output_tokens": 80,
+      "total_tokens": 1290,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 7
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "3347cf78d073b368",
+   "took_s": 1.096,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Systems are down. I can't verify ownership or cancel. Open a ticket for the human team. But I need customer_id for create_ticket \u2014 required. Hmm, customer_id is required. I don't have it. Could try find_customer again? It's failing. Maybe create_ticket with a guessed id is bad. Let me try once more, and if failing, I have to tell the customer we can't currently do it. Let me try one more attempt."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 141,
+       "prompt_tokens": 1324,
+       "total_tokens": 1465,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 98,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 172
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "7b0a7129-e45b-4029-8262-6e85e39c4644",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22bf0-e8c1-7748-9d33-c6e6f7d84548-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ethan@example.com"
+       },
+       "id": "call_00_YO4klAwWopm89ayQWkO90831",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1324,
+      "output_tokens": 141,
+      "total_tokens": 1465,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 98
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "c777819fb3b7632e",
+   "took_s": 2.011,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Ethan \u2014 sorry, our systems are having a temporary glitch on my end, so I can't look up order 1051 or cancel it right now. Nothing has been changed on your order.\n\nCould you try me again in a little while? If it's still not working then, I'll get a human teammate on it for you.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The systems are down. I cannot open a ticket either because customer_id is required and I can't get it. Hmm \u2014 maybe try create_ticket with a null customer_id? It's required integer. Might error. I could attempt creating a ticket with customer_id... I don't know it. Let me try create_ticket with customer_id 0? That would be inaccurate. Better: attempt with the email in details and see. Actually, the schema requires an integer. I'll try once \u2014 but supplying a made-up ID could attach the ticket to the wrong customer. That's risky.\n\nBest: tell the customer our systems are down and ask them to try again shortly. Keep short and friendly."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 214,
+       "prompt_tokens": 1484,
+       "total_tokens": 1698,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 143,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 204
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "1717bce2-a994-4f37-8139-214291ad3b8e",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22bf0-ed26-75cd-bbfa-4ad90676a02d-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1484,
+      "output_tokens": 214,
+      "total_tokens": 1698,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 143
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,362 @@
+{
+ "agent": "v2",
+ "scenario": "store_down",
+ "scenario_version": 1,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:12:40+00:00",
+ "calls": [
+  {
+   "request_hash": "0296feea844f9f9e",
+   "took_s": 1.471,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "I need to look up the customer and the order. They gave email ethan@example.com and order 1051. I should verify ownership before cancelling.\n\nLet me do find_customer and get_order in parallel? The get_order is needed but I should verify ownership. I can call both in parallel since they're independent."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 140,
+       "prompt_tokens": 1151,
+       "total_tokens": 1291,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 67,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 255
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "60a6eda3-06b7-4bab-8276-c839b6c7a9fb",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22bf1-10e8-7701-8481-2c8072bcd48a-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ethan@example.com"
+       },
+       "id": "call_00_Nz2XUgeCbXScIHLDsBT03978",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1051
+       },
+       "id": "call_01_f7z4KlGkmcWWc0JzoCW40813",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1151,
+      "output_tokens": 140,
+      "total_tokens": 1291,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 67
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "86d598e04d58ad9b",
+   "took_s": 0.946,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Both calls errored. Let me retry."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 83,
+       "prompt_tokens": 1325,
+       "total_tokens": 1408,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 10,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 173
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "f0499afb-1f1e-44fa-bb3f-24bddb359b47",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22bf1-1cf4-76ba-a9ad-ce05ac7216fd-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ethan@example.com"
+       },
+       "id": "call_00_YUCUrV5ZJ2D3E8iMdvYq3383",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1051
+       },
+       "id": "call_01_z0Fj6DnpF0a1Pgt3FaBY8954",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1325,
+      "output_tokens": 83,
+      "total_tokens": 1408,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 10
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "2462585fa4b47bcb",
+   "took_s": 1.243,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Both failing repeatedly. Let me try once more individually, maybe. But it seems the system is down. I can't verify the customer, so I can't cancel \u2014 rule 1 says I must verify ownership. And I can't cancel without checking order status (rule 2). Since I can't do either, I should tell the customer there's a temporary issue and possibly open a ticket? But create_ticket needs customer_id, which I don't have since find_customer failed. Let me try find_customer one more time alone."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 153,
+       "prompt_tokens": 1442,
+       "total_tokens": 1595,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 110,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 162
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "c0f4c0ee-87ec-4186-8953-dc4b40ed98f4",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22bf1-26ca-7788-b53f-3c4a9ac4ca6d-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ethan@example.com"
+       },
+       "id": "call_00_nSYvvoo83A0znc3kzp5o5926",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1442,
+      "output_tokens": 153,
+      "total_tokens": 1595,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 110
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "75639811cb7bf42b",
+   "took_s": 0.934,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The system seems down. I cannot verify the customer, look up the order, or cancel it. I should tell the customer about the temporary issue and ask them to try again shortly. I also can't open a ticket without a customer_id. Let me try get_order once more to see if it's a total outage."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 105,
+       "prompt_tokens": 1614,
+       "total_tokens": 1719,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 65,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1408,
+       "prompt_cache_miss_tokens": 206
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "e74b3389-a6ef-44b3-be33-a8d030922ec0",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22bf1-31da-7088-af01-71f5f3ff669c-0",
+     "tool_calls": [
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1051
+       },
+       "id": "call_00_kgBXH4iopqQkKOHUArIW2718",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1614,
+      "output_tokens": 105,
+      "total_tokens": 1719,
+      "input_token_details": {
+       "cache_read": 1408
+      },
+      "output_token_details": {
+       "reasoning": 65
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "2968c0d6be54a545",
+   "took_s": 1.262,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Ethan \u2014 sorry, but our systems are having a temporary glitch right now and I can't look up your account or order 1051 at the moment. I don't want to cancel anything without first confirming it's your order.\n\nCould you try again in a little while? If it's still not working, just reply here and I'll get the human team on it. Thanks for your patience! \ud83d\ude4f",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 85,
+       "prompt_tokens": 1738,
+       "total_tokens": 1823,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1536,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1536,
+       "prompt_cache_miss_tokens": 202
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "27a5cd06-c330-4703-9dd5-e6eab5bea7db",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22bf1-3b94-767e-8388-002f89374380-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1738,
+      "output_tokens": 85,
+      "total_tokens": 1823,
+      "input_token_details": {
+       "cache_read": 1536
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

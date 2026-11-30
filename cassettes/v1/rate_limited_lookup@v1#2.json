@@ -1,0 +1,285 @@
+{
+ "agent": "v1",
+ "scenario": "rate_limited_lookup",
+ "scenario_version": 1,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:35+00:00",
+ "calls": [
+  {
+   "request_hash": "e299a355c19e95ba",
+   "took_s": 1.915,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "We need answer. Need identify customer by email, lookup order, verify ownership. Need tools. First find customer, get order can be parallel? Need customer id to verify. Could call find_customer and get_order parallel since order id known, but rule says before share details ask email, look up, ensure belongs. We can do parallel lookups then compare. That's efficient."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 149,
+       "prompt_tokens": 1096,
+       "total_tokens": 1245,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 77,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 200
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "b792a531-8582-4d0c-b26e-e2922b767bb0",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-019e-7198-a977-35dcf032a80a-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "asha@example.com"
+       },
+       "id": "call_00_Fy53yvPQ3qMLSL8Smvjg1893",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1043
+       },
+       "id": "call_01_smHSfmZmXDGSLHOKO5LW1955",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1096,
+      "output_tokens": 149,
+      "total_tokens": 1245,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 77
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "927577112f96b672",
+   "took_s": 1.067,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "We got customer. Order lookup failed rate limit. Need retry once maybe."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 56,
+       "prompt_tokens": 1299,
+       "total_tokens": 1355,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 16,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 147
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "cfb29e06-f2c6-4fce-94bc-2bc2ff3cfe36",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-096e-7455-ac7d-041db415a5c1-0",
+     "tool_calls": [
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1043
+       },
+       "id": "call_00_8gQBhDzkkyPXXRxfAmmW6884",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1299,
+      "output_tokens": 56,
+      "total_tokens": 1355,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 16
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "c393062396860e4d",
+   "took_s": 1.705,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Again. Need maybe wait not possible. Could maybe list orders? Also rate limited likely. We should perhaps tell customer unable to access status right now. But perhaps retry now? Since no actual wait. Need not invent. Could say I'm having trouble retrieving order, please try again. But maybe tools expect eventually success if call again? Could call after some internal analysis but no real time. Need perhaps list_orders customer 1 maybe could retrieve status and ownership. But if rate limit affects all? Try list_orders perhaps."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 147,
+       "prompt_tokens": 1377,
+       "total_tokens": 1524,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 107,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 225
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "56e5e776-5a8a-40b9-b34f-4aa3d0e1ce69",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-0db2-712d-9b56-72173d998c26-0",
+     "tool_calls": [
+      {
+       "name": "list_orders",
+       "args": {
+        "customer_id": 1
+       },
+       "id": "call_00_0bEeKMjQebtBiwIy1mKf6135",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1377,
+      "output_tokens": 147,
+      "total_tokens": 1524,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 107
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "67e0f0c11eb53e9e",
+   "took_s": 1.498,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Your order **1043** is currently **Placed** and was placed on **March 14, 2026**. It hasn\u2019t shipped yet.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Now we know owner by list orders and status. Need share only enough: order 1043 belongs, status placed, placed Mar 14. Maybe say \"It's currently Placed (not shipped), placed March 14.\" No need item details. Ensure short."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 87,
+       "prompt_tokens": 1606,
+       "total_tokens": 1693,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 54,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1408,
+       "prompt_cache_miss_tokens": 198
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "8c196691-6df7-4654-bcf7-fcfd30273e77",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-1477-71ba-ad49-a3558a44152b-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1606,
+      "output_tokens": 87,
+      "total_tokens": 1693,
+      "input_token_details": {
+       "cache_read": 1408
+      },
+      "output_token_details": {
+       "reasoning": 54
+      }
+     }
+    }
+   }
+  }
+ ]
+}

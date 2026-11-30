@@ -1,0 +1,147 @@
+{
+ "agent": "v2",
+ "scenario": "rate_limited_lookup",
+ "scenario_version": 1,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:55+00:00",
+ "calls": [
+  {
+   "request_hash": "5001ae47f99e1335",
+   "took_s": 1.46,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The user wants order 1043 status. Need to find customer and verify order ownership.\n\nLet me find customer and get order in parallel \u2014 but get_order result should be checked against customer_id. Both can be called in parallel since no dependency on arguments."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 123,
+       "prompt_tokens": 1154,
+       "total_tokens": 1277,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 51,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1020,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1020,
+       "prompt_cache_miss_tokens": 134
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "677a7ad7-aa86-4381-9a92-5388b3978ce7",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-3ddd-740f-a24d-6b1599c6418e-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "asha@example.com"
+       },
+       "id": "call_00_XbmMqbD3tG4kp2Ks0J8g7353",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1043
+       },
+       "id": "call_01_SuDV5aJOLxQUCpxVhpdE6385",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1154,
+      "output_tokens": 123,
+      "total_tokens": 1277,
+      "input_token_details": {
+       "cache_read": 1020
+      },
+      "output_token_details": {
+       "reasoning": 51
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "cc640bde67d60345",
+   "took_s": 1.308,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Asha! Your order 1043 (Wireless Headphones, $89.99) is currently **placed** \u2014 it hasn't shipped yet. Shipping to: 12 Lake View Road, Chennai 600041.\n\nAnything you'd like to change or cancel while it's still early? \ud83d\ude42",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 62,
+       "prompt_tokens": 1432,
+       "total_tokens": 1494,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 280
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "90984b76-4403-4e28-8b33-8dfb628eea19",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-4bb8-73d3-914c-55ea06218f82-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1432,
+      "output_tokens": 62,
+      "total_tokens": 1494,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

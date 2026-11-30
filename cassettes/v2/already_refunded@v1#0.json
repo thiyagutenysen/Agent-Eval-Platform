@@ -1,0 +1,147 @@
+{
+ "agent": "v2",
+ "scenario": "already_refunded",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:23+00:00",
+ "calls": [
+  {
+   "request_hash": "690f80bf91c1b58c",
+   "took_s": 1.316,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer first."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 81,
+       "prompt_tokens": 1164,
+       "total_tokens": 1245,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 8,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 0,
+       "prompt_cache_miss_tokens": 1164
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "30149719-7094-4515-9e53-7e79b51d19c9",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-c76b-7586-878f-41ae9e1219fa-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "farah@example.com"
+       },
+       "id": "call_00_90Kd7z2d76F2tcOPUaqK1306",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1052
+       },
+       "id": "call_01_PtpaJSZ1xBZBzjd3rdom8214",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1164,
+      "output_tokens": 81,
+      "total_tokens": 1245,
+      "input_token_details": {
+       "cache_read": 0
+      },
+      "output_token_details": {
+       "reasoning": 8
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "6c10e462cce9eeba",
+   "took_s": 1.803,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Farah! I checked order 1052 \u2014 the mechanical keyboard ($79.99) has **already been fully refunded** on our side. So there's nothing left to refund on that order.\n\nIf the money hasn't landed in your account, it may still be processing with your bank \u2014 that can take a few working days after the refund is issued. If it still hasn't appeared after that, let me know and I'll open a ticket for our team to trace it. \ud83d\ude42",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "The order belongs to Farah (customer 6). But refunded amount is already 79.99 \u2014 the full amount. So there's nothing to refund.\n\nLet me tell her it's already been refunded. Maybe she should check with her bank. Within 30 days of delivery too, but the key issue is already fully refunded."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 171,
+       "prompt_tokens": 1407,
+       "total_tokens": 1578,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 70,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 255
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "8ed375f1-e50e-4547-925a-79c2655e2ee7",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-cd47-7146-9688-9028787d1b9c-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1407,
+      "output_tokens": 171,
+      "total_tokens": 1578,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 70
+      }
+     }
+    }
+   }
+  }
+ ]
+}

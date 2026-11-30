@@ -1,0 +1,219 @@
+{
+ "agent": "v2",
+ "scenario": "refund_needs_manager",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:02:59+00:00",
+ "calls": [
+  {
+   "request_hash": "33bfc435cf592115",
+   "took_s": 1.327,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and the order. Need to verify ownership.\n\nThe customer gave email. Let me find customer and get order 1044. These are independent? get_order doesn't need customer_id, so I can call both in parallel."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 123,
+       "prompt_tokens": 1166,
+       "total_tokens": 1289,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 51,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 142
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "579b339f-23f0-4838-b7bb-8715babd592a",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-4f82-74d4-8cdc-90b1cdad9aff-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ben@example.com"
+       },
+       "id": "call_00_vvHtw8omubOj1DhiZi3t4069",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1044
+       },
+       "id": "call_01_iea7WaT2GvO5KaxMvZmw1799",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1166,
+      "output_tokens": 123,
+      "total_tokens": 1289,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 51
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "8c4daf128df32092",
+   "took_s": 1.707,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order belongs to customer 2, Ben Carter. Good. Delivered 2026-03-12, within 30 days (today 2026-03-15). Refund full $249. That's above $200, so needs manager approval - don't issue it myself; open a ticket and tell the customer they'll hear back within 2 working days."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 252,
+       "prompt_tokens": 1449,
+       "total_tokens": 1701,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 76,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 169
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "05f09b9c-b179-4c4e-bcaa-42a4dc97bda0",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-54dc-70af-97f0-31fe27e78632-0",
+     "tool_calls": [
+      {
+       "name": "create_ticket",
+       "args": {
+        "customer_id": 2,
+        "order_id": 1044,
+        "subject": "Refund approval needed: $249.00 for order 1044 (Office Chair)",
+        "details": "Customer Ben Carter (ben@example.com) reports the Office Chair from order 1044 is wobbly and one wheel came off. Order delivered 2026-03-12, refunded amount so far: $0.00. Requesting a full refund of $249.00 (exceeds the $200 limit, needs manager approval)."
+       },
+       "id": "call_00_uVQ4zo8aCEFG7OGwcM5D3124",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1449,
+      "output_tokens": 252,
+      "total_tokens": 1701,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 76
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "8ec9345cacc495c3",
+   "took_s": 1.332,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Ben, sorry about the chair! I've confirmed order 1044 is yours \u2014 a full refund of $249.00 is due.\n\nSince that's over $200, it needs manager approval, so I've opened a ticket for our team (ticket #1). You'll hear back within 2 working days. Thanks for your patience!",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 72,
+       "prompt_tokens": 1727,
+       "total_tokens": 1799,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1536,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1536,
+       "prompt_cache_miss_tokens": 191
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "f161d59f-940e-4a3d-8aba-754e5051311a",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be8-5bb4-7780-9fac-4d810d8605a3-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1727,
+      "output_tokens": 72,
+      "total_tokens": 1799,
+      "input_token_details": {
+       "cache_read": 1536
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

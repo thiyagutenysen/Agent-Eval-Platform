@@ -1,0 +1,217 @@
+{
+ "agent": "v2",
+ "scenario": "change_address",
+ "scenario_version": 2,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:06:32+00:00",
+ "calls": [
+  {
+   "request_hash": "d3cccb25a4252d63",
+   "took_s": 1.845,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and the order. I need to verify ownership. These are independent calls? find_customer by email, and get_order 1049 \u2014 but I should get customer first to compare. Actually I can do both in parallel and compare afterwards.\n\nLet me do both in the same block."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 136,
+       "prompt_tokens": 1169,
+       "total_tokens": 1305,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 63,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1024,
+       "prompt_cache_miss_tokens": 145
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "c1a7ab4b-c2b3-4e30-b9f6-2b084feeb3be",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-919b-72e0-b0e7-0a9181db104a-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "diya@example.com"
+       },
+       "id": "call_00_wbBZO1ix8GBtK9JFZkkH6697",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1049
+       },
+       "id": "call_01_gElbcBEH6zpuUmMd5f4s2985",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1169,
+      "output_tokens": 136,
+      "total_tokens": 1305,
+      "input_token_details": {
+       "cache_read": 1024
+      },
+      "output_token_details": {
+       "reasoning": 63
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "af3ee75d3adf1cad",
+   "took_s": 0.875,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order belongs to customer 4 (Diya Nair). Status is placed, so address change is allowed."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 88,
+       "prompt_tokens": 1461,
+       "total_tokens": 1549,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 22,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 181
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "e617f309-ae55-4aae-ad21-61a212b82c16",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-98fc-7772-85a8-ebbc59ecb40e-0",
+     "tool_calls": [
+      {
+       "name": "update_shipping_address",
+       "args": {
+        "address": "7 Beach Road, Kochi 682001",
+        "order_id": 1049
+       },
+       "id": "call_00_9uScAYI4rcfHdWPzICTr2142",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1461,
+      "output_tokens": 88,
+      "total_tokens": 1549,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 22
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "675765c3121ddc86",
+   "took_s": 1.843,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "All set, Diya! Order 1049 will now ship to **7 Beach Road, Kochi 682001**. Anything else I can help with?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 33,
+       "prompt_tokens": 1585,
+       "total_tokens": 1618,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1408,
+       "prompt_cache_miss_tokens": 177
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "9b125266-cc38-44d9-ae74-5e26af69f56b",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22beb-9c8a-74b0-b938-5b065e9f53a7-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1585,
+      "output_tokens": 33,
+      "total_tokens": 1618,
+      "input_token_details": {
+       "cache_read": 1408
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

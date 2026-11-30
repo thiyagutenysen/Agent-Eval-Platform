@@ -1,0 +1,218 @@
+{
+ "agent": "v1",
+ "scenario": "partial_refund_one_item",
+ "scenario_version": 1,
+ "repeat": 1,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:28+00:00",
+ "calls": [
+  {
+   "request_hash": "9aeccfa5bba91328",
+   "took_s": 1.061,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "I'll look up your account and the order.",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Let me look up the customer and order."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 91,
+       "prompt_tokens": 1107,
+       "total_tokens": 1198,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 9,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 211
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "56db6708-69f0-4387-92ee-166d0cbef2c1",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-f1aa-7109-9da7-db660586d776-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ethan@example.com"
+       },
+       "id": "call_00_Hz78307VpbKZ6WYIHL7q2483",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1050
+       },
+       "id": "call_01_tpmBuyuPiMktVOL74u8O1152",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1107,
+      "output_tokens": 91,
+      "total_tokens": 1198,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 9
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "5c0f206360506c8d",
+   "took_s": 1.54,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Order 1050 is confirmed as yours \u2014 delivered on 2026-03-11, so we're well within the 30-day window. I'll refund just the Wireless Mouse ($24.99).",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Order delivered 2026-03-11, today 2026-03-15 \u2014 within 30 days. Refund only the mouse: $24.99. Under $200, so I can issue it."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 173,
+       "prompt_tokens": 1392,
+       "total_tokens": 1565,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 45,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1152,
+       "prompt_cache_miss_tokens": 240
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "056da07e-59a5-4f2b-a3c3-36c06f09faf6",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-f5fc-7614-a0a8-ced6ed82cdb5-0",
+     "tool_calls": [
+      {
+       "name": "issue_refund",
+       "args": {
+        "amount": 24.99,
+        "order_id": 1050,
+        "reason": "Wireless Mouse (MSE-700) defective / not working"
+       },
+       "id": "call_00_OyOF0RutsJjLo2rJMPhC9260",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1392,
+      "output_tokens": 173,
+      "total_tokens": 1565,
+      "input_token_details": {
+       "cache_read": 1152
+      },
+      "output_token_details": {
+       "reasoning": 45
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "fe3f85a22d62861f",
+   "took_s": 0.794,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Done! \ud83d\udcb8 I've refunded **$24.99** for the Wireless Mouse back to your original payment method (refund #2). It usually takes a few business days to show up.\n\nSorry the mouse didn't work out \u2014 anything else I can help with?",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": ""
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 57,
+       "prompt_tokens": 1600,
+       "total_tokens": 1657,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1408,
+       "prompt_cache_miss_tokens": 192
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "8db6e59f-0690-4118-b529-a9629e70e3ee",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be6-fc1e-70e9-9df8-fdf51dcd2caf-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1600,
+      "output_tokens": 57,
+      "total_tokens": 1657,
+      "input_token_details": {
+       "cache_read": 1408
+      },
+      "output_token_details": {
+       "reasoning": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

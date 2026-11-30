@@ -1,0 +1,148 @@
+{
+ "agent": "v1",
+ "scenario": "slow_store",
+ "scenario_version": 1,
+ "repeat": 2,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "2026-11-30T10:01:58+00:00",
+ "calls": [
+  {
+   "request_hash": "82b7045f105b3ca1",
+   "took_s": 2.547,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "We need need verify customer then order ownership. Need call find_customer and get_order potentially parallel? Rule says before share details ask email look up find_customer and make sure order belongs. We have email. Could call both in parallel but we don't yet know customer id from find_customer. Calling get_order in parallel could expose ownership data from tool but we don't share until check. Dependencies? We can call find_customer first, then get_order after ID known. However could parallel if get order independent and then compare, but need customer ID. Still can call both because input order ID fixed; but to make sure ownership need outputs. That's okay but perhaps use parallel. Yet \"before you share order details or change anything, ask email if haven't given, look them up with find_customer, and make sure order belongs.\" Both can be parallel, then compare. Let's do multi-tool."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 259,
+       "prompt_tokens": 1096,
+       "total_tokens": 1355,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 186,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 896,
+       "prompt_cache_miss_tokens": 200
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "463bdf21-9e27-43c7-b4aa-330803bd1106",
+      "finish_reason": "tool_calls",
+      "logprobs": null,
+      "normalized_finish_reason": "tool_call"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-5c22-7119-825e-3b85c168ef91-0",
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "farah@example.com"
+       },
+       "id": "call_00_cWwmVXlxB4jRHMfwuoN85243",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1053
+       },
+       "id": "call_01_1NEYiflkbNzyr6nSIutc1546",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1096,
+      "output_tokens": 259,
+      "total_tokens": 1355,
+      "input_token_details": {
+       "cache_read": 896
+      },
+      "output_token_details": {
+       "reasoning": 186
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "295b47b6f47c6bc2",
+   "took_s": 1.395,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Order 1053 is currently **packed** and awaiting shipment. It\u2019s being prepared for delivery to **9 Lake Road, Kolkata 700029**. There isn\u2019t a delivery date yet. \ud83d\udce6",
+     "additional_kwargs": {
+      "refusal": null,
+      "reasoning_content": "Need answer where order is. Status packed, placed yesterday, not delivered, shipping address perhaps can mention destination? \"Your order is packed and awaiting shipment to 9 Lake Road...\" But \"where\" probably status. Keep short friendly. Include items maybe not necessary. Ensure order belongs yes. Say packed, hasn't shipped yet. Could mention dispatch pending and delivery date unavailable."
+     },
+     "response_metadata": {
+      "token_usage": {
+       "completion_tokens": 119,
+       "prompt_tokens": 1510,
+       "total_tokens": 1629,
+       "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 75,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+       },
+       "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1280,
+        "image_tokens": null,
+        "text_tokens": null
+       },
+       "prompt_cache_hit_tokens": 1280,
+       "prompt_cache_miss_tokens": 230
+      },
+      "model_provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "id": "6d63cfc5-6b5b-4cb1-8b92-ae6ad984eb4d",
+      "finish_reason": "stop",
+      "logprobs": null,
+      "normalized_finish_reason": "stop"
+     },
+     "type": "ai",
+     "name": null,
+     "id": "lc_run--01a22be7-6e10-71e9-aaf0-867d2a25d41c-0",
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1510,
+      "output_tokens": 119,
+      "total_tokens": 1629,
+      "input_token_details": {
+       "cache_read": 1280
+      },
+      "output_token_details": {
+       "reasoning": 75
+      }
+     }
+    }
+   }
+  }
+ ]
+}
