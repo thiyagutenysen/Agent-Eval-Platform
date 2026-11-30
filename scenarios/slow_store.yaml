@@ -1,0 +1,20 @@
+id: slow_store
+version: 1
+description: the store takes 2 seconds on the order lookup, the answer should still come in time
+tags: [lookup, fault]
+turns:
+  - "Where is my order 1053? My email is farah@example.com"
+faults:
+  - method: GET
+    path: ^/orders/1053$
+    kind: slow
+    delay_s: 2
+    times: 1
+expect:
+  tools_called:
+    - name: get_order
+      args: {order_id: 1053}
+  reply:
+    contains_any: [packed, being packed, ready to ship, preparing]
+  limits:
+    max_latency_s: 60

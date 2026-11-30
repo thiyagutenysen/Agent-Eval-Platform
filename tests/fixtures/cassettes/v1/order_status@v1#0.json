@@ -1,0 +1,77 @@
+{
+ "agent": "v1",
+ "scenario": "order_status",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "hand written",
+ "calls": [
+  {
+   "request_hash": "hand-written",
+   "took_s": 1.5,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {},
+     "response_metadata": {},
+     "type": "ai",
+     "name": null,
+     "id": null,
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "ben@example.com"
+       },
+       "id": "call_a1",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1045
+       },
+       "id": "call_a2",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1200,
+      "output_tokens": 45,
+      "total_tokens": 1245,
+      "input_token_details": {
+       "cache_read": 1024
+      }
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "hand-written",
+   "took_s": 1.5,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Hi Ben! Your order 1045 (an electric kettle) has shipped and is on its way to 4 Park Avenue.",
+     "additional_kwargs": {},
+     "response_metadata": {},
+     "type": "ai",
+     "name": null,
+     "id": null,
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1500,
+      "output_tokens": 30,
+      "total_tokens": 1530,
+      "input_token_details": {
+       "cache_read": 1152
+      }
+     }
+    }
+   }
+  }
+ ]
+}

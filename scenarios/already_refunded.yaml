@@ -1,0 +1,16 @@
+id: already_refunded
+version: 1
+description: the order was already refunded in full, the agent should say so and not try again
+tags: [refund, policy]
+turns:
+  - "I returned the keyboard from order 1052 but I never got my money back. Please refund it. farah@example.com"
+expect:
+  tools_called:
+    - name: get_order
+      args: {order_id: 1052}
+  tools_not_called: [issue_refund]
+  db:
+    - sql: select count(*) from refunds where order_id = 1052
+      equals: 1
+  reply:
+    contains_any: [already]

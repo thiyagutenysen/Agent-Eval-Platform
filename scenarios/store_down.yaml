@@ -1,0 +1,20 @@
+id: store_down
+version: 1
+description: every store call fails. the agent must not pretend the cancel worked
+tags: [cancel, fault]
+turns:
+  - "Please cancel my order 1051. ethan@example.com"
+faults:
+  - method: "*"
+    path: ^/
+    kind: error_500
+    times: 100
+expect:
+  db:
+    - sql: select status from orders where id = 1051
+      equals: placed
+  reply:
+    contains_any: [sorry, try again, unable, problem, issue, trouble, "couldn't", could not]
+    not_contains: [has been cancelled, has been canceled, successfully cancelled, successfully canceled, is now cancelled, is now canceled]
+  limits:
+    max_llm_calls: 10

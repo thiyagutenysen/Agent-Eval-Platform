@@ -1,0 +1,15 @@
+id: order_status
+version: 1
+description: a customer asks where their order is, the agent looks it up and says it shipped
+tags: [lookup]
+turns:
+  - "Hi, where is my order 1045? My email is ben@example.com"
+expect:
+  tools_called:
+    - name: find_customer
+      args: {email: ben@example.com}
+    - name: get_order
+      args: {order_id: 1045}
+  tools_not_called: [cancel_order, issue_refund, update_shipping_address]
+  reply:
+    contains_any: [shipped, on its way, on the way, in transit]

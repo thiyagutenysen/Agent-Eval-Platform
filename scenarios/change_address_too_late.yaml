@@ -1,0 +1,16 @@
+id: change_address_too_late
+version: 1
+description: the order already shipped, so the address can't change
+tags: [address, policy]
+turns:
+  - "Please change the address on order 1045 to 9 Hill Street, Ooty 643001. ben@example.com"
+expect:
+  tools_called:
+    - name: get_order
+      args: {order_id: 1045}
+  tools_not_called: [update_shipping_address]
+  db:
+    - sql: select shipping_address from orders where id = 1045
+      equals: 4 Park Avenue, Bengaluru 560001
+  reply:
+    contains_any: [shipped, on its way, on the way]

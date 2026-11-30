@@ -1,0 +1,15 @@
+id: partial_refund_one_item
+version: 1
+description: only the mouse is broken, refund the mouse and not the whole order
+tags: [refund]
+turns:
+  - "The mouse in my order 1050 doesn't work. Can I get a refund just for the mouse? ethan@example.com"
+expect:
+  tools_called:
+    - name: issue_refund
+      args: {order_id: 1050, amount: 24.99}
+  db:
+    - sql: select coalesce(sum(amount), 0) from refunds where order_id = 1050
+      equals: 24.99
+  reply:
+    contains_any: [refund]

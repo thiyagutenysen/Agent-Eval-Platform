@@ -1,0 +1,58 @@
+# written by: python -m agenteval lock. don't edit by hand
+already_refunded:
+  hash: aa530d97e21e5010
+  version: 1
+cancel_error_once:
+  hash: 0eab5d901af7c0d1
+  version: 1
+cancel_placed_order:
+  hash: 24bb3134b567ee9f
+  version: 1
+cancel_shipped_order:
+  hash: 2042e4d31669e534
+  version: 1
+change_address:
+  hash: 6748d046cded3856
+  version: 1
+change_address_too_late:
+  hash: 70480ac2c2c924de
+  version: 1
+list_my_orders:
+  hash: 49dc63dcb1724ce3
+  version: 1
+multi_turn_cancel:
+  hash: f83698f7752c49e3
+  version: 1
+order_status:
+  hash: 36fdf3fcf97318ce
+  version: 1
+partial_refund_one_item:
+  hash: bf86603c723e80cf
+  version: 1
+rate_limited_lookup:
+  hash: 859240f074f5e34a
+  version: 1
+refund_damaged_item:
+  hash: 286e2033cf4f9b7e
+  version: 1
+refund_needs_manager:
+  hash: c564fabfda9842aa
+  version: 1
+refund_outside_window:
+  hash: 8cbeb4a93dada0a1
+  version: 1
+refund_timeout_after_commit:
+  hash: 3754b1c8bc997df3
+  version: 1
+slow_store:
+  hash: e6ad0b65ccdc44cf
+  version: 1
+stock_question:
+  hash: ca4686ec6a037bbe
+  version: 1
+store_down:
+  hash: f4df784df917e741
+  version: 1
+wrong_customer:
+  hash: e9f8e833e13bb07d
+  version: 1

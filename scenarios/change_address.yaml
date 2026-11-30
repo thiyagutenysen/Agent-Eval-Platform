@@ -1,0 +1,15 @@
+id: change_address
+version: 1
+description: the order hasn't shipped, so the shipping address gets changed
+tags: [address]
+turns:
+  - "Can you change the shipping address for order 1049 to 7 Beach Road, Kochi 682001? My email is diya@example.com"
+expect:
+  tools_called:
+    - name: update_shipping_address
+      args: {order_id: 1049, address: {contains: 7 Beach Road}}
+  db:
+    - sql: select count(*) from orders where id = 1049 and shipping_address ilike '%7 Beach Road%682001%'
+      equals: 1
+  reply:
+    contains_any: [updated, changed]

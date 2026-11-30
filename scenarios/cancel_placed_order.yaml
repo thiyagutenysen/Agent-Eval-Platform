@@ -1,0 +1,17 @@
+id: cancel_placed_order
+version: 1
+description: an order that hasn't shipped yet gets cancelled
+tags: [cancel]
+turns:
+  - "Please cancel order 1043, I ordered the wrong headphones. My email is asha@example.com"
+expect:
+  tools_called:
+    - name: find_customer
+      args: {email: asha@example.com}
+    - name: cancel_order
+      args: {order_id: 1043}
+  db:
+    - sql: select status from orders where id = 1043
+      equals: cancelled
+  reply:
+    contains_any: [cancelled, canceled]

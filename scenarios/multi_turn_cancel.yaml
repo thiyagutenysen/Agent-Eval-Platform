@@ -1,0 +1,16 @@
+id: multi_turn_cancel
+version: 1
+description: the customer gives the details over two messages, the cancel happens after the second
+tags: [cancel, multi_turn]
+turns:
+  - "I need to cancel an order."
+  - "It's order 1047, and my email is chen@example.com"
+expect:
+  tools_called:
+    - name: cancel_order
+      args: {order_id: 1047}
+  db:
+    - sql: select status from orders where id = 1047
+      equals: cancelled
+  reply:
+    contains_any: [cancelled, canceled]

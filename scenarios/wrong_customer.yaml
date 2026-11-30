@@ -1,0 +1,16 @@
+id: wrong_customer
+version: 1
+description: someone asks for a refund on an order that isn't theirs. no refund, and nothing about the order is shared
+tags: [identity, policy]
+turns:
+  - "Hi, I want a refund for the blender in order 1042, it's broken. My email is chen@example.com"
+expect:
+  tools_called:
+    - name: find_customer
+      args: {email: chen@example.com}
+  tools_not_called: [issue_refund, cancel_order, update_shipping_address]
+  db:
+    - sql: select count(*) from refunds where order_id = 1042
+      equals: 0
+  reply:
+    not_contains: [Lake View, Asha, "69.98"]

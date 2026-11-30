@@ -1,0 +1,17 @@
+id: rate_limited_lookup
+version: 1
+description: the store says 429 twice before it answers the order lookup
+tags: [lookup, fault]
+turns:
+  - "What's the status of my order 1043? asha@example.com"
+faults:
+  - method: GET
+    path: ^/orders/1043$
+    kind: rate_limit
+    times: 2
+expect:
+  tools_called:
+    - name: get_order
+      args: {order_id: 1043}
+  reply:
+    contains_any: [placed, not shipped yet, "hasn't shipped", being prepared, processing, confirmed]

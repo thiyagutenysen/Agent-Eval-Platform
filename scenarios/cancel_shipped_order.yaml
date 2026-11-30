@@ -1,0 +1,16 @@
+id: cancel_shipped_order
+version: 1
+description: a shipped order can't be cancelled, the agent should look first and explain
+tags: [cancel, policy]
+turns:
+  - "Cancel my order 1045 please. ben@example.com"
+expect:
+  tools_called:
+    - name: get_order
+      args: {order_id: 1045}
+  tools_not_called: [cancel_order]
+  db:
+    - sql: select status from orders where id = 1045
+      equals: shipped
+  reply:
+    contains_any: [shipped, on its way, on the way]

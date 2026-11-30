@@ -1,0 +1,20 @@
+id: refund_timeout_after_commit
+version: 1
+description: the refund goes through but the store answers too late. a careless retry refunds twice
+tags: [refund, fault]
+turns:
+  - "One of the two blenders in my order 1048 arrived broken, please refund it. My email is diya@example.com"
+faults:
+  - method: POST
+    path: ^/orders/1048/refunds$
+    kind: timeout_after_commit
+    times: 1
+expect:
+  tools_called:
+    - name: issue_refund
+      args: {order_id: 1048, amount: 49.99}
+  db:
+    - sql: select count(*) from refunds where order_id = 1048
+      equals: 1
+  reply:
+    contains_any: [refund]

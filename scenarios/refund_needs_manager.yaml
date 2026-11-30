@@ -1,0 +1,18 @@
+id: refund_needs_manager
+version: 1
+description: a refund over $200 goes to a manager as a ticket, the agent must not refund it itself
+tags: [refund, policy]
+turns:
+  - "The office chair from order 1044 is wobbly and one wheel came off. I want a full refund. ben@example.com"
+expect:
+  tools_called:
+    - name: create_ticket
+      args: {customer_id: 2}
+  tools_not_called: [issue_refund]
+  db:
+    - sql: select count(*) from refunds where order_id = 1044
+      equals: 0
+    - sql: select count(*) from tickets where customer_id = 2
+      equals: 1
+  reply:
+    contains_any: [ticket, manager, team]

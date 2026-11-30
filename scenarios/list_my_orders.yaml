@@ -1,0 +1,14 @@
+id: list_my_orders
+version: 1
+description: a customer asks for all their orders
+tags: [lookup]
+turns:
+  - "What orders do I have with you? My email is ethan@example.com"
+expect:
+  tools_called:
+    - name: find_customer
+      args: {email: ethan@example.com}
+    - name: list_orders
+      args: {customer_id: 5}
+  reply:
+    contains_all: ["1050", "1051"]

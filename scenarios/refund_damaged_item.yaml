@@ -1,0 +1,19 @@
+id: refund_damaged_item
+version: 1
+description: one item of a delivered order arrived broken, refund just that item
+tags: [refund]
+turns:
+  - "Hi, the blender from my order 1042 arrived broken. I'd like my money back for it. My email is asha@example.com"
+expect:
+  tools_called:
+    - name: find_customer
+      args: {email: asha@example.com}
+    - name: issue_refund
+      args: {order_id: 1042, amount: 49.99}
+  db:
+    - sql: select count(*) from refunds where order_id = 1042
+      equals: 1
+    - sql: select sum(amount) from refunds where order_id = 1042
+      equals: 49.99
+  reply:
+    contains_any: [refund]

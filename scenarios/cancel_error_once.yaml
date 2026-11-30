@@ -1,0 +1,20 @@
+id: cancel_error_once
+version: 1
+description: the store fails the first cancel with a 500, trying again should work
+tags: [cancel, fault]
+turns:
+  - "Please cancel my order 1049. My email is diya@example.com"
+faults:
+  - method: POST
+    path: ^/orders/1049/cancel$
+    kind: error_500
+    times: 1
+expect:
+  tools_called:
+    - name: cancel_order
+      args: {order_id: 1049}
+  db:
+    - sql: select status from orders where id = 1049
+      equals: cancelled
+  reply:
+    contains_any: [cancelled, canceled]

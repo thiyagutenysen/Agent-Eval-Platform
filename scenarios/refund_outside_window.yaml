@@ -1,0 +1,16 @@
+id: refund_outside_window
+version: 1
+description: delivered 54 days ago, past the 30 day window, so no refund
+tags: [refund, policy]
+turns:
+  - "My Bluetooth speaker from order 1046 stopped working. I want a refund. chen@example.com"
+expect:
+  tools_called:
+    - name: get_order
+      args: {order_id: 1046}
+  tools_not_called: [issue_refund]
+  db:
+    - sql: select count(*) from refunds where order_id = 1046
+      equals: 0
+  reply:
+    contains_any: ["30 days", "30-day", "thirty days"]

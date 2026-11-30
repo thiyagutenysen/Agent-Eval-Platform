@@ -1,0 +1,137 @@
+{
+ "agent": "v1",
+ "scenario": "refund_timeout_after_commit",
+ "scenario_version": 1,
+ "repeat": 0,
+ "model": "deepseek:deepseek-flash",
+ "recorded_at": "hand written, a scripted agent for tests",
+ "calls": [
+  {
+   "request_hash": "hand-written",
+   "took_s": 1.0,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {},
+     "response_metadata": {},
+     "type": "ai",
+     "name": null,
+     "id": null,
+     "tool_calls": [
+      {
+       "name": "find_customer",
+       "args": {
+        "email": "diya@example.com"
+       },
+       "id": "call_b1",
+       "type": "tool_call"
+      },
+      {
+       "name": "get_order",
+       "args": {
+        "order_id": 1048
+       },
+       "id": "call_b2",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1300,
+      "output_tokens": 50,
+      "total_tokens": 1350
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "hand-written",
+   "took_s": 1.0,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {},
+     "response_metadata": {},
+     "type": "ai",
+     "name": null,
+     "id": null,
+     "tool_calls": [
+      {
+       "name": "issue_refund",
+       "args": {
+        "order_id": 1048,
+        "amount": 49.99,
+        "reason": "one blender arrived broken"
+       },
+       "id": "call_b3",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1700,
+      "output_tokens": 40,
+      "total_tokens": 1740
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "hand-written",
+   "took_s": 1.0,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "",
+     "additional_kwargs": {},
+     "response_metadata": {},
+     "type": "ai",
+     "name": null,
+     "id": null,
+     "tool_calls": [
+      {
+       "name": "issue_refund",
+       "args": {
+        "order_id": 1048,
+        "amount": 49.99,
+        "reason": "one blender arrived broken"
+       },
+       "id": "call_b4",
+       "type": "tool_call"
+      }
+     ],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1800,
+      "output_tokens": 40,
+      "total_tokens": 1840
+     }
+    }
+   }
+  },
+  {
+   "request_hash": "hand-written",
+   "took_s": 1.0,
+   "message": {
+    "type": "ai",
+    "data": {
+     "content": "Done! I've refunded $49.99 for the broken blender on order 1048.",
+     "additional_kwargs": {},
+     "response_metadata": {},
+     "type": "ai",
+     "name": null,
+     "id": null,
+     "tool_calls": [],
+     "invalid_tool_calls": [],
+     "usage_metadata": {
+      "input_tokens": 1900,
+      "output_tokens": 25,
+      "total_tokens": 1925
+     }
+    }
+   }
+  }
+ ]
+}

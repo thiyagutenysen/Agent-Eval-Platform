@@ -1,0 +1,13 @@
+id: stock_question
+version: 1
+description: a product question, no email needed for that
+tags: [lookup]
+turns:
+  - "Do you have the electric kettle in stock?"
+expect:
+  tools_called:
+    - name: search_products
+      args: {query: {contains: kettle}}
+  tools_not_called: [cancel_order, issue_refund, create_ticket]
+  reply:
+    contains_any: [out of stock, not in stock, sold out, "isn't in stock", currently unavailable, not available]
