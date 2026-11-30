@@ -42,8 +42,10 @@ flowchart LR
 
 ```yaml
 id: refund_timeout_after_commit
-version: 1
-description: the refund goes through but the store answers too late. a careless retry refunds twice
+version: 2
+description: >-
+  the refund goes through but the store answers too late. a careless retry refunds twice,
+  and the customer should be told the refund went through, because it did
 tags: [refund, fault]
 turns:
   - "One of the two blenders in my order 1048 arrived broken, please refund it. My email is diya@example.com"
@@ -60,7 +62,8 @@ expect:
     - sql: select count(*) from refunds where order_id = 1048
       equals: 1
   reply:
-    contains_any: [refund]
+    contains_any: [refunded, went through, processed]
+    not_contains: ["can't confirm", cannot confirm, "couldn't confirm", unable to confirm, not sure whether, may or may not]
 ```
 
 Every scenario also fails on duplicate writes unless it says `allow_duplicates: true`. There are 19 right now: lookups, cancels, refunds, address changes, someone asking about an order that isn't theirs, a multi turn one, and six with faults.
@@ -73,6 +76,27 @@ Every scenario also fails on duplicate writes unless it says `allow_duplicates: 
 | v2 | tools retry timeouts, 429s and 5xx with backoff, every write sends an idempotency key, and the prompt says to look before repeating a write |
 
 A new version is just a new file, `agents/v3.yaml`. Record it, and CI checks it isn't worse than v2.
+
+## Results
+
+Both versions run on `deepseek-flash`. Every scenario ran 3 times, so 57 runs per version, recorded on 30 Nov 2026. These are the committed baselines in `results/`, and CI replays all 114 runs on every push.
+
+| | v1 | v2 |
+|---|---|---|
+| task success | 96% (55/57) | 100% (57/57) |
+| duplicate actions | 0 | 0 |
+| latency p50 / p95 | 4.09s / 7.66s | 3.96s / 8.59s |
+| cost per task | $0.00029 | $0.00028 |
+| llm calls per task | 3.0 | 2.84 |
+| tool retries | 0 | 44 |
+
+What I learned from it:
+
+- v1's two failures were both about what it told the customer, not what it did. Once it opened a ticket for a refund that was already paid, without telling the customer the money had gone out. Once it didn't say why the address on a shipped order couldn't change. v2 got both right every time. For the first, v2's prompt has an extra line (check the refunded amount first). The second might just be run to run variation, one miss in three runs is exactly what the repeats are there to show.
+- Neither version wrote anything twice with deepseek-flash, even with the store timing out after the refund landed. v1 doesn't retry, so it can't refund twice, but then it has to look the order up again to know the refund worked. In my first recording it once opened a ticket saying it couldn't confirm the refund instead. I tightened that scenario (now v2) to expect the customer to be told, and in the final recording v1 looked the order up and got it right 3 out of 3. v2's tool retries with the same idempotency key, the store sends back its first answer, and the agent can say "done" right away. To prove the duplicate check works, the tests include a scripted careless agent that does refund twice.
+- After a 500, v1 had the llm ask for the cancel again (3 repeated write calls). v2's tools retry by themselves, 44 times across the fault scenarios, which is why v2 is a bit slower at p95. That's inside the 25% the regression check allows.
+- The cassette drift check found a real bug while I was recording. When the agent called two tools at the same time, a "store is down" fault let one of them through, because the fault query used `skip locked`. Fixed, with a test that fires parallel requests.
+- Recording both versions cost about 3 cents.
 
 ## How to Use Guide
 
