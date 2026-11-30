@@ -30,11 +30,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: start postgres and jaeger
-        run: docker compose up -d --wait db jaeger
-
       - name: build the image
-        run: docker compose build tests
+        run: docker compose build tests store
+
+      - name: start postgres, jaeger and the store
+        run: docker compose up -d --wait db jaeger store
 
       - name: pytest
         run: docker compose run --rm tests pytest -v --junitxml=reports/junit.xml
@@ -49,7 +49,9 @@ jobs:
           cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: the traces reached jaeger
-        run: python3 .github/check_traces.py http://localhost:16686 agenteval-tests
+        run: |
+          python3 .github/check_traces.py http://localhost:16686 agenteval-tests 1
+          python3 .github/check_traces.py http://localhost:16686 agenteval-store 0
 
       - name: logs when something failed
         if: failure()
@@ -70,8 +72,8 @@ jobs:
       DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
     steps:
       - uses: actions/checkout@v7
-      - name: start postgres and jaeger
-        run: docker compose up -d --wait db jaeger
+      - name: start postgres, jaeger and the store
+        run: docker compose up -d --wait db jaeger store
       - name: newest agent against the real llm
         run: |
           agent=$(ls agents/*.yaml | sort -V | tail -1 | xargs basename | sed 's/.yaml$//')

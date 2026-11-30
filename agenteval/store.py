@@ -28,7 +28,7 @@ OPEN_STATUSES = ("placed", "packed")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    tracing.setup_tracing("chellz-store")
+    tracing.setup_tracing("agenteval-store")
     app.state.pool = await store_db.create_pool()
     yield
     await app.state.pool.close()
@@ -344,16 +344,26 @@ def start_in_thread(host: str = "127.0.0.1", port: int = 8001) -> uvicorn.Server
     raise RuntimeError(f"the store did not start on {host}:{port}")
 
 
+def answers(url: str) -> bool:
+    try:
+        httpx.get(f"{url}/health", timeout=2).raise_for_status()
+        return True
+    except httpx.HTTPError:
+        return False
+
+
 def ensure_running() -> uvicorn.Server | None:
     # the agent's tools need the shop. if nothing answers at STORE_URL on this machine,
     # start one here so `python -m agenteval run` just works
-    try:
-        httpx.get(f"{settings.STORE_URL}/health", timeout=2).raise_for_status()
-        return None
-    except httpx.HTTPError:
-        pass
     url = urlparse(settings.STORE_URL)
-    if url.hostname not in ("127.0.0.1", "localhost"):
+    local = url.hostname in ("127.0.0.1", "localhost")
+    # a store in another container may still be starting, give it a few seconds
+    for _ in range(1 if local else 15):
+        if answers(settings.STORE_URL):
+            return None
+        if not local:
+            time.sleep(1)
+    if not local:
         raise RuntimeError(f"the store at {settings.STORE_URL} isn't answering")
     server = start_in_thread(url.hostname, url.port or 80)
     logger.info("started the store on %s", settings.STORE_URL)
