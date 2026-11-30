@@ -1,0 +1,117 @@
+# shared shop data, every scenario run starts from a fresh copy of this.
+# please don't change existing rows, other scenarios depend on them.
+# if your scenario needs something new, add it under seed_extra in your scenario file
+today: "2026-03-15"
+
+customers:
+  - {id: 1, name: Asha Raman, email: asha@example.com}
+  - {id: 2, name: Ben Carter, email: ben@example.com}
+  - {id: 3, name: Chen Wei, email: chen@example.com}
+  - {id: 4, name: Diya Nair, email: diya@example.com}
+  - {id: 5, name: Ethan Brooks, email: ethan@example.com}
+  - {id: 6, name: Farah Khan, email: farah@example.com}
+
+products:
+  - {id: 1, sku: BLD-100, name: Blender, price: 49.99, stock: 12}
+  - {id: 2, sku: KTL-200, name: Electric Kettle, price: 29.99, stock: 0}
+  - {id: 3, sku: HDP-300, name: Wireless Headphones, price: 89.99, stock: 5}
+  - {id: 4, sku: CHR-400, name: Office Chair, price: 249.00, stock: 3}
+  - {id: 5, sku: LMP-500, name: Desk Lamp, price: 19.99, stock: 40}
+  - {id: 6, sku: SPK-600, name: Bluetooth Speaker, price: 59.99, stock: 8}
+  - {id: 7, sku: MSE-700, name: Wireless Mouse, price: 24.99, stock: 0}
+  - {id: 8, sku: KBD-800, name: Mechanical Keyboard, price: 79.99, stock: 6}
+
+orders:
+  # Asha: a delivered blender + lamp, and new headphones not shipped yet
+  - id: 1042
+    customer_id: 1
+    status: delivered
+    placed_at: "2026-03-05"
+    delivered_at: "2026-03-10"
+    shipping_address: 12 Lake View Road, Chennai 600041
+    items: [{product_id: 1, qty: 1}, {product_id: 5, qty: 1}]
+  - id: 1043
+    customer_id: 1
+    status: placed
+    placed_at: "2026-03-14"
+    shipping_address: 12 Lake View Road, Chennai 600041
+    items: [{product_id: 3, qty: 1}]
+
+  # Ben: an expensive chair (refund needs a manager) and a kettle on its way
+  - id: 1044
+    customer_id: 2
+    status: delivered
+    placed_at: "2026-03-08"
+    delivered_at: "2026-03-12"
+    shipping_address: 4 Park Avenue, Bengaluru 560001
+    items: [{product_id: 4, qty: 1}]
+  - id: 1045
+    customer_id: 2
+    status: shipped
+    placed_at: "2026-03-12"
+    shipping_address: 4 Park Avenue, Bengaluru 560001
+    items: [{product_id: 2, qty: 1}]
+
+  # Chen: a speaker delivered too long ago to refund, and lamps being packed
+  - id: 1046
+    customer_id: 3
+    status: delivered
+    placed_at: "2026-01-15"
+    delivered_at: "2026-01-20"
+    shipping_address: 88 Temple Street, Madurai 625001
+    items: [{product_id: 6, qty: 1}]
+  - id: 1047
+    customer_id: 3
+    status: packed
+    placed_at: "2026-03-14"
+    shipping_address: 88 Temple Street, Madurai 625001
+    items: [{product_id: 5, qty: 2}]
+
+  # Diya: the orders the fault scenarios use. two blenders, so a refund for one of them
+  # leaves room for a second (duplicate) refund to land
+  - id: 1048
+    customer_id: 4
+    status: delivered
+    placed_at: "2026-03-04"
+    delivered_at: "2026-03-09"
+    shipping_address: 21 Marine Drive, Kochi 682031
+    items: [{product_id: 1, qty: 2}]
+  - id: 1049
+    customer_id: 4
+    status: placed
+    placed_at: "2026-03-13"
+    shipping_address: 21 Marine Drive, Kochi 682031
+    items: [{product_id: 8, qty: 1}]
+
+  # Ethan: speaker + mouse delivered, headphones just placed
+  - id: 1050
+    customer_id: 5
+    status: delivered
+    placed_at: "2026-03-06"
+    delivered_at: "2026-03-11"
+    shipping_address: 3 Hill Road, Mumbai 400050
+    items: [{product_id: 6, qty: 1}, {product_id: 7, qty: 1}]
+  - id: 1051
+    customer_id: 5
+    status: placed
+    placed_at: "2026-03-15"
+    shipping_address: 3 Hill Road, Mumbai 400050
+    items: [{product_id: 3, qty: 1}]
+
+  # Farah: a keyboard that was already refunded in full, and a lamp being packed
+  - id: 1052
+    customer_id: 6
+    status: delivered
+    placed_at: "2026-02-25"
+    delivered_at: "2026-03-01"
+    shipping_address: 9 Lake Road, Kolkata 700029
+    items: [{product_id: 8, qty: 1}]
+  - id: 1053
+    customer_id: 6
+    status: packed
+    placed_at: "2026-03-14"
+    shipping_address: 9 Lake Road, Kolkata 700029
+    items: [{product_id: 5, qty: 1}]
+
+refunds:
+  - {order_id: 1052, amount: 79.99, reason: keys not working}

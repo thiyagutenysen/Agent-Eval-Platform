@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agenteval"
+version = "0.1.0"
+description = "Test a tool-using AI agent against versioned scenarios: which tools it calls, with which arguments, and what lands in the database"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Chella Thiyagarajan N" }]
+keywords = ["llm", "agents", "evaluation", "langgraph", "regression-testing"]
+dependencies = [
+    "langgraph>=1.2",
+    "langchain>=1.5",
+    "langchain-deepseek>=1.2",
+    "fastapi>=0.165",
+    "uvicorn[standard]>=0.55",
+    "httpx>=0.29",
+    "asyncpg>=0.32",
+    "pydantic>=2.14",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+    "python-dotenv>=1.2",
+    "opentelemetry-sdk>=1.45",
+    "opentelemetry-exporter-otlp-proto-http>=1.45",
+    "opentelemetry-instrumentation-fastapi>=0.66b2",
+    "opentelemetry-instrumentation-httpx>=0.66b2",
+    "opentelemetry-instrumentation-asyncpg>=0.66b2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2", "pytest-asyncio>=1.5", "black>=26.10", "ruff>=0.17"]
+
+[project.scripts]
+agenteval = "agenteval.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/thiyagutenysen/Agent-Eval-Platform"
+
+[tool.setuptools.packages.find]
+include = ["agenteval*"]
+
+[tool.setuptools.package-data]
+agenteval = ["templates/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: calls the real llm, needs an api key (skipped by default)"]
+addopts = "-m 'not live'"
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
