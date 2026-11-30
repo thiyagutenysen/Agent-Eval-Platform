@@ -13,21 +13,13 @@ import sys
 
 from agenteval import settings
 
-# the env var each provider's key lives in, for a friendly message before a live run
-KEY_NAMES = {
-    "deepseek": "DEEPSEEK_API_KEY",
-    "openai": "OPENAI_API_KEY",
-    "anthropic": "ANTHROPIC_API_KEY",
-}
-
 
 def cmd_run(args) -> int:
     from agenteval import agent, metrics, report, results_db, runner
 
     mode = "record" if args.command == "record" else args.mode
-    provider = agent.load_agent(args.agent)["model"].split(":")[0]
-    key_name = KEY_NAMES.get(provider)
-    if mode in ("live", "record") and key_name and not os.getenv(key_name):
+    key_name = agent.missing_key(agent.load_agent(args.agent))
+    if mode in ("live", "record") and key_name:
         print(f"live runs call the real llm, put {key_name} in .env first")
         return 2
 

@@ -8,7 +8,6 @@
 #   GET  /scenarios       the scenarios and their versions
 import asyncio
 import logging
-import os
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -65,8 +64,9 @@ async def run_job(job: dict, body: RunRequest):
 async def start_run(body: RunRequest):
     if body.agent not in agents.list_agents():
         raise HTTPException(404, f"no agent version {body.agent}")
-    if body.mode == "live" and not os.getenv("DEEPSEEK_API_KEY"):
-        raise HTTPException(400, "live runs need DEEPSEEK_API_KEY on the server")
+    key_name = agents.missing_key(agents.load_agent(body.agent))
+    if body.mode == "live" and key_name:
+        raise HTTPException(400, f"live runs need {key_name} on the server")
     job = {"id": uuid.uuid4().hex[:8], "agent": body.agent, "mode": body.mode, "status": "running"}
     app.state.jobs[job["id"]] = job
     # keep a reference to the task, or python may garbage collect it half way

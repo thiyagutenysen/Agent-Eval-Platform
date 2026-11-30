@@ -132,16 +132,6 @@ async def run_scenario(scenario, version, mode, repeat, pool, base_seed, prices)
             )
             result["passed"] = all(c["passed"] for c in result["checks"])
             result["status"] = "passed" if result["passed"] else "failed"
-
-            if mode == "record":
-                model.save_cassette(
-                    {
-                        "agent": version["name"],
-                        "scenario": scenario.id,
-                        "scenario_version": scenario.version,
-                        "repeat": repeat,
-                    }
-                )
         except models.CassetteMissing as e:
             result["status"] = "skipped"
             result["error"] = str(e)
@@ -157,6 +147,17 @@ async def run_scenario(scenario, version, mode, repeat, pool, base_seed, prices)
                 await store.close()
             if not settings.KEEP_RUN_SCHEMAS:
                 await store_db.drop_run_schema(pool, schema)
+
+        # save the recording even when the agent failed or looped, so a replay fails the same way
+        if mode == "record" and model is not None and model.recorded:
+            model.save_cassette(
+                {
+                    "agent": version["name"],
+                    "scenario": scenario.id,
+                    "scenario_version": scenario.version,
+                    "repeat": repeat,
+                }
+            )
 
         if result["error"] and result["status"] == "error":
             result["checks"].append(
