@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% macro pct(x) %}{{ "%.0f" | format(x * 100) }}%{% endmacro %}
+{% block title %}run {{ run.id }} - Agent-Eval-Platform{% endblock %}
+{% block content %}
+{% set s = run.summary %}
+<h2 class="h5 mt-4">Run {{ run.id }}: agent {{ run.agent }} <span class="text-body-secondary fw-normal">{{ run.mode }}, {{ run.model }}{% if run.git_sha %}, {{ run.git_sha }}{% endif %}</span></h2>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <span class="badge {{ 'text-bg-success' if s.task_success == 1 else 'text-bg-warning' }}">task success {{ pct(s.task_success) }} ({{ s.passed }}/{{ s.runs }})</span>
+    <span class="badge {{ 'text-bg-success' if s.duplicate_actions == 0 else 'text-bg-danger' }}">{{ s.duplicate_actions }} duplicate actions</span>
+    <span class="badge text-bg-secondary">p50 {{ s.latency_p50_s }}s, p95 {{ s.latency_p95_s }}s</span>
+    <span class="badge text-bg-secondary">${{ "%.5f" | format(s.cost_per_task_usd) }} per task</span>
+    <span class="badge text-bg-secondary">{{ s.retries }} retries, {{ s.faults_fired }} faults fired</span>
+  </div>
+</div>
+
+{% for r in run.results %}
+<div class="card mb-2">
+  <div class="card-body py-2">
+    <span class="badge {{ 'text-bg-success' if r.passed else ('text-bg-secondary' if r.status == 'skipped' else 'text-bg-danger') }}">{{ r.status }}</span>
+    <strong>{{ r.key }}</strong> <span class="text-body-secondary small">#{{ r.repeat }}{% if r.metrics.latency_s is defined %}, {{ r.metrics.latency_s }}s, ${{ "%.5f" | format(r.metrics.cost_usd) }}{% endif %}</span>
+    <ul class="small mb-1 mt-1">
+    {% for c in r.checks %}
+      <li class="{{ '' if c.passed else 'text-danger' }}">{{ 'ok' if c.passed else 'FAILED' }} {{ c.check }}{% if c.detail %} <span class="text-body-secondary">({{ c.detail }})</span>{% endif %}</li>
+    {% endfor %}
+    </ul>
+    <details class="small">
+      <summary>conversation and tool calls</summary>
+      {% for reply in r.replies %}<p class="mb-1"><strong>agent:</strong> {{ reply }}</p>{% endfor %}
+      <ol class="mb-1">
+      {% for t in r.tool_calls %}<li><code>{{ t.name }}({{ t.args }})</code> &rarr; {{ (t.result or '')[:200] }}</li>{% endfor %}
+      </ol>
+      {% if r.store_requests %}
+      <p class="mb-1">store saw {{ r.store_requests | length }} requests:
+      {% for q in r.store_requests %}<code>{{ q.method }} {{ q.path }} {{ q.status }}{% if q.fault %} ({{ q.fault }}){% endif %}</code>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+      {% endif %}
+    </details>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

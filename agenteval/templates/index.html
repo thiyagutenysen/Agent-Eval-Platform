@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% macro pct(x) %}{{ "%.0f" | format(x * 100) }}%{% endmacro %}
+{% block content %}
+
+<h2 class="h5 mt-4">Agent versions</h2>
+<p class="text-body-secondary small">numbers from the committed baselines in results/, {{ scenario_count }} scenarios</p>
+{% for v in versions %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h3 class="h6 mb-1">{{ v.agent }} <span class="text-body-secondary fw-normal">{{ v.model }}</span></h3>
+    <p class="small mb-2">{{ v.description }}</p>
+    {% if v.baseline %}
+      {% set s = v.baseline %}
+      <span class="badge {{ 'text-bg-success' if s.task_success == 1 else 'text-bg-warning' }}">task success {{ pct(s.task_success) }}</span>
+      <span class="badge {{ 'text-bg-success' if s.duplicate_actions == 0 else 'text-bg-danger' }}">{{ s.duplicate_actions }} duplicate actions</span>
+      <span class="badge text-bg-secondary">p95 {{ s.latency_p95_s }}s</span>
+      <span class="badge text-bg-secondary">${{ "%.5f" | format(s.cost_per_task_usd) }} per task</span>
+    {% else %}
+      <span class="badge text-bg-light">not recorded yet</span>
+    {% endif %}
+  </div>
+</div>
+{% endfor %}
+
+{% for c in pairs %}
+<h2 class="h5 mt-4">{{ c.candidate.split(' ')[0] }} vs {{ c.baseline.split(' ')[0] }}
+  {% if c.regressed %}<span class="badge text-bg-danger">regression</span>{% else %}<span class="badge text-bg-success">no regression</span>{% endif %}
+</h2>
+<table class="table table-sm">
+  <thead><tr><th>metric</th><th>before</th><th>after</th><th></th></tr></thead>
+  <tbody>
+  {% for r in c.rows %}
+    <tr>
+      <td>{{ r.metric }}</td>
+      <td>{{ pct(r.baseline) if 'success' in r.metric else ("$%.5f" | format(r.baseline) if 'cost' in r.metric else r.baseline) }}</td>
+      <td>{{ pct(r.candidate) if 'success' in r.metric else ("$%.5f" | format(r.candidate) if 'cost' in r.metric else r.candidate) }}</td>
+      <td>{% if r.ok %}ok{% else %}<span class="text-danger">worse</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if c.broke %}<p class="small">broke: {% for b in c.broke %}{{ b.scenario }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+{% if c.fixed %}<p class="small">fixed: {% for f in c.fixed %}{{ f.scenario }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+{% endfor %}
+
+<h2 class="h5 mt-4">Start a run</h2>
+<form id="run-form" class="row g-2 align-items-center mb-2">
+  <div class="col-auto">
+    <select class="form-select" name="agent">
+      {% for v in versions %}<option>{{ v.agent }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <select class="form-select" name="mode">
+      <option value="replay">replay (free)</option>
+      <option value="live">live (calls the llm)</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary" id="run-button" type="submit">Run</button>
+  </div>
+</form>
+<p class="small" id="run-status"></p>
+
+<h2 class="h5 mt-4">Recent runs</h2>
+{% if runs %}
+<table class="table table-sm">
+  <thead><tr><th>#</th><th>agent</th><th>mode</th><th>success</th><th>duplicates</th><th>p95</th><th>cost / task</th><th>when</th></tr></thead>
+  <tbody>
+  {% for r in runs %}
+    <tr>
+      <td><a href="/runs/{{ r.id }}/view">{{ r.id }}</a></td>
+      <td>{{ r.agent }}</td>
+      <td>{{ r.mode }}</td>
+      <td>{{ pct(r.summary.task_success) }}</td>
+      <td>{{ r.summary.duplicate_actions }}</td>
+      <td>{{ r.summary.latency_p95_s }}s</td>
+      <td>${{ "%.5f" | format(r.summary.cost_per_task_usd) }}</td>
+      <td class="text-body-secondary">{{ r.finished_at.strftime("%Y-%m-%d %H:%M") }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="text-body-secondary small">no runs saved yet</p>
+{% endif %}
+
+<script>
+  const form = document.getElementById("run-form")
+  const button = document.getElementById("run-button")
+  const status_line = document.getElementById("run-status")
+
+  // keep asking till the run is done, then reload to show it
+  async function wait_for(job_id) {
+    const response = await fetch("/jobs/" + job_id)
+    const job = await response.json()
+    if (job.status === "running") {
+      setTimeout(() => wait_for(job_id), 2000)
+      return
+    }
+    if (job.status === "done") {
+      location.reload()
+      return
+    }
+    status_line.textContent = "run failed: " + job.error
+    button.disabled = false
+    button.textContent = "Run"
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault()
+    button.disabled = true
+    button.innerHTML = '<span class="spinner-border spinner-border-sm"></span> running'
+    const data = Object.fromEntries(new FormData(form))
+    const response = await fetch("/runs", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(data),
+    })
+    const job = await response.json()
+    if (!response.ok) {
+      status_line.textContent = job.detail
+      button.disabled = false
+      button.textContent = "Run"
+      return
+    }
+    wait_for(job.id)
+  })
+</script>
+{% endblock %}
